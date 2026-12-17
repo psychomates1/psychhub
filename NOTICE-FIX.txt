@@ -1,0 +1,11 @@
+PSYCHHUB notice correction
+
+- Removed the obsolete notice from the reading-library section in index.html.
+- Updated the matching homepage feature-card wording.
+- Applied the same correction to PSYCHHUB-fixed-index.html for consistency.
+- Preserved the rest of the project files.
+
+Important:
+This change only removes the stale frontend notice. It does not execute the Supabase SQL,
+configure Auth URLs, or prove that student uploads/community moderation are live.
+Follow SETUP.md and SUPABASE-SETUP.txt before treating those backend features as operational.
