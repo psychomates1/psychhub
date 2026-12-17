@@ -1,59 +1,1508 @@
-/* PSYCHHUB Case Study Library — fictional educational scenarios */
+/* PSYCHHUB Case Study Library — sourced from the 50-case DOCX collection */
 (() => {
   'use strict';
   const cases = [
-    {id:'learning-01',title:'The Revision Loop',category:'Learning & Memory',level:'Beginner',tags:['learning','retrieval practice','study habits'],summary:'A student repeatedly rereads notes but struggles to recall information during tests.',scenario:'A first-year student spends several evenings highlighting chapters and rereading the same pages. The material feels familiar while the book is open, but during a closed-book test the student cannot explain key ideas. A classmate suggests short self-tests, spaced review and explaining concepts aloud. The student tries these methods for two weeks and begins noticing which ideas are genuinely understood and which still need work.',objectives:['Distinguish familiarity from successful retrieval.','Explain retrieval practice and spaced learning.','Identify how study strategy can influence performance.'],questions:['What is the difference between recognition and recall in this scenario?','Why might rereading create a feeling of fluency without strong later recall?','Design a realistic one-week study plan using retrieval practice and spacing.'],concepts:['Encoding','Recall','Recognition','Working Memory']},
-    {id:'memory-02',title:'Two Memories of One Event',category:'Cognition & Memory',level:'Intermediate',tags:['memory','eyewitness','reconstruction'],summary:'Two friends remember the same crowded event differently.',scenario:'After a college event, two friends describe a brief disagreement they witnessed. One remembers a raised voice and believes a person pushed past another. The second remembers people moving quickly but did not see physical contact. Later conversations and social-media comments appear to influence how confidently each friend describes the event. Neither account should automatically be treated as a complete record.',objectives:['Describe memory as reconstructive rather than a perfect recording.','Recognise the possible influence of suggestion and post-event information.','Separate confidence from accuracy.'],questions:['What factors could explain the differences between the accounts?','How might leading questions change later reports?','What steps could a researcher take to reduce memory contamination?'],concepts:['False Memory','Recall','Schema','Suggestibility']},
-    {id:'social-03',title:'The Silent Seminar',category:'Social Psychology',level:'Beginner',tags:['conformity','group influence','classroom'],summary:'A student with a different opinion stays quiet after hearing the majority view.',scenario:'During a seminar, a group discusses a topic with several possible interpretations. One student initially has a different view but notices that most classmates agree with the first speaker. The student decides not to share the alternative, partly to avoid appearing difficult and partly because the group sounds confident. After class, the student tells a friend that the disagreement was still there.',objectives:['Differentiate normative and informational social influence.','Explain how group norms can shape public responses.','Consider conditions that make independent expression easier.'],questions:['What evidence suggests normative influence?','Could informational influence also be operating? Explain.','How could the seminar leader invite disagreement without pressuring students?'],concepts:['Conformity','Groupthink','Social Norm','Obedience']},
-    {id:'development-04',title:'Learning With a Little Help',category:'Developmental Psychology',level:'Beginner',tags:['development','scaffolding','learning'],summary:'A learner completes a difficult task with structured guidance, then independently.',scenario:'A school learner finds a multi-step puzzle difficult when working alone. An older sibling first demonstrates how to begin, then offers hints only when the learner becomes stuck. Over several attempts, the hints become less frequent. Eventually the learner completes a similar puzzle independently and explains the steps to someone else.',objectives:['Explain the Zone of Proximal Development.','Describe scaffolding and gradual withdrawal of support.','Distinguish independent performance from supported performance.'],questions:['Which parts of the task were initially beyond the learner working alone?','How did the support change over time?','What would be an example of excessive help that limits independent learning?'],concepts:['Zone of Proximal Development','Scaffolding','Learning','Cognitive Development']},
-    {id:'cognitive-05',title:'The First Impression Trap',category:'Cognition & Social Psychology',level:'Intermediate',tags:['bias','judgment','first impressions'],summary:'A team interprets later behaviour through an early impression.',scenario:'A project group meets a new member who speaks little in the first meeting. Some members quickly label the person as uninterested. In later meetings, the person contributes carefully researched ideas, but the group initially overlooks them. When the person eventually leads a successful task, several members revise their earlier judgment.',objectives:['Identify how first impressions can shape later interpretation.','Explain confirmation bias and attribution.','Consider ways to evaluate evidence more fairly.'],questions:['What evidence was used to form the initial judgment?','How might confirmation bias have influenced what the group noticed?','What alternative explanations could account for quiet behaviour?'],concepts:['Attribution','Confirmation Bias','Stereotype','Halo Effect']},
-    {id:'work-06',title:'Always Available',category:'Work & Organisational Psychology',level:'Intermediate',tags:['stress','burnout','boundaries'],summary:'A trainee experiences growing exhaustion while trying to respond to every request.',scenario:'A trainee in a busy organisation checks messages late at night because they worry that delayed replies will be judged negatively. Their workload is unclear, breaks become irregular and they find it harder to concentrate. A supervisor helps clarify priorities, agrees on response-time expectations and schedules regular check-ins. The scenario illustrates workplace conditions and coping; it is not enough to diagnose a health condition.',objectives:['Identify possible work-related stressors.','Discuss the distinction between stress and burnout.','Evaluate organisational as well as individual responses.'],questions:['Which features of the work environment may be contributing to strain?','Why would telling the trainee simply to “be more resilient” be incomplete?','What changes could the supervisor and organisation make?'],concepts:['Stress','Burnout','Coping','Job Satisfaction']},
-    {id:'emotion-07',title:'Naming the Feeling',category:'Emotion & Motivation',level:'Beginner',tags:['emotion','emotional awareness','coping'],summary:'A student notices that vague irritability is connected to several different experiences.',scenario:'Before an important presentation, a student describes feeling “bad” and becomes impatient with friends. After pausing to reflect, the student identifies several experiences: worry about forgetting the material, embarrassment about being evaluated and excitement about presenting. Naming these feelings helps the student decide what preparation and support would be useful.',objectives:['Recognise that emotional experiences can involve several components.','Explain the value of identifying and differentiating emotions.','Connect emotional awareness with practical coping choices.'],questions:['What distinct emotions might be present at the same time?','How could bodily sensations, thoughts and context help clarify the experience?','What are two constructive responses the student could choose?'],concepts:['Affect','Emotion','Anxiety','Emotion Regulation']},
-    {id:'communication-08',title:'The Unsent Message',category:'Relationships & Communication',level:'Beginner',tags:['communication','interpretation','relationships'],summary:'An ambiguous text message leads to assumptions and a preventable conflict.',scenario:'Two friends are planning a group assignment. One sends a short message saying, “Do whatever you think is best.” The other reads it as irritation and stops sharing ideas. The sender intended to communicate trust and flexibility, not annoyance. When they discuss the misunderstanding directly, they discover that tone and context were missing from the text.',objectives:['Explain how communication channels affect interpretation.','Distinguish observation from assumption.','Practise clarification and active listening.'],questions:['Which parts of the message were observable facts and which were interpretations?','Why can text communication make tone difficult to infer?','Write a neutral clarification question that could prevent escalation.'],concepts:['Communication','Attribution','Empathy','Conflict Resolution']},
-    {id:'health-09',title:'The Habit That Would Not Stick',category:'Health Psychology',level:'Intermediate',tags:['habits','motivation','behaviour change'],summary:'A person sets an ambitious routine but struggles until the environment changes.',scenario:'A student decides to study for two hours immediately after returning home. The plan repeatedly fails because the student is tired, the phone is nearby and the study materials are packed away. The student changes the routine to a short session after a regular meal, leaves the phone in another room and prepares the materials in advance. The smaller routine becomes more consistent.',objectives:['Identify environmental cues and barriers to behaviour change.','Distinguish intention from sustained behaviour.','Apply small, specific planning strategies.'],questions:['Which environmental factors made the original plan difficult?','How did the revised routine reduce friction?','What would count as a useful measure of progress beyond motivation?'],concepts:['Motivation','Reinforcement','Habit','Self-Efficacy']},
-    {id:'research-10',title:'A Survey With a Hidden Problem',category:'Research Methods & Ethics',level:'Advanced',tags:['research design','sampling','ethics'],summary:'A student survey appears to show a strong trend but excludes many relevant voices.',scenario:'A student researcher shares an online questionnaire only in one class group and receives many responses within a day. The report describes the findings as representing all students in the college. The questionnaire also asks for names even though names are not needed for the research question. A faculty mentor asks the researcher to reconsider sampling, privacy and the limits of the conclusion.',objectives:['Identify sampling and generalisation problems.','Explain data minimisation and informed consent.','Distinguish a sample result from a population-wide conclusion.'],questions:['Why may this sample not represent the wider student population?','What privacy risks arise from collecting unnecessary names?','Rewrite the conclusion so that it matches the evidence collected.'],concepts:['Sampling','Validity','Informed Consent','Correlation']},
-    {id:'neuro-11',title:'When Instructions Become Difficult',category:'Biological & Cognitive Psychology',level:'Intermediate',tags:['attention','executive function','learning'],summary:'A learner benefits from shorter instructions and visual steps during a complex task.',scenario:'During a workshop, a participant has difficulty following long spoken instructions while also handling materials. The facilitator breaks the task into shorter stages, provides a written checklist and checks understanding before moving on. The participant completes the activity more accurately. The observation alone cannot establish a neurological condition; it only suggests that task demands and supports matter.',objectives:['Discuss attention and working-memory demands.','Explain how external supports can reduce cognitive load.','Avoid drawing diagnostic conclusions from a single observation.'],questions:['Which demands may have made the original instructions difficult?','How might a checklist support working memory?','What additional information would be needed before making any clinical inference?'],concepts:['Attention','Working Memory','Executive Function','Cognitive Load']},
-    {id:'motivation-12',title:'The Goal That Changed',category:'Personality & Motivation',level:'Beginner',tags:['motivation','goals','self-efficacy'],summary:'A learner moves from studying only for marks to pursuing a personally meaningful goal.',scenario:'A student initially studies a subject mainly to achieve a high grade. After completing a small project on a topic they care about, the student begins reading beyond the syllabus and asks more questions. Grades remain important, but curiosity and personal meaning become additional reasons to continue learning.',objectives:['Differentiate intrinsic and extrinsic motivation.','Explain how goals and perceived competence can influence persistence.','Recognise that multiple motives can operate together.'],questions:['Which motives are extrinsic at the beginning of the scenario?','What changes suggest intrinsic motivation has become more important?','How could a teacher support autonomy, competence and interest?'],concepts:['Intrinsic Motivation','Extrinsic Motivation','Self-Efficacy','Achievement Motivation']},
-,
-    {"id": "clinical-13", "title": "The Worry Before the Exam", "category": "Clinical & Health Psychology", "level": "Beginner", "tags": ["anxiety", "exam stress", "coping"], "summary": "A student experiences worry and physical tension before assessments, even after preparing.", "scenario": "A second-year student studies consistently but notices racing thoughts, muscle tension and difficulty sleeping during the week before examinations. The student begins avoiding practice tests because they trigger worry about failure. A tutor helps divide revision into manageable tasks and encourages the student to seek appropriate support if the distress continues or interferes with daily life.", "objectives": ["Identify cognitive, emotional and physical features of anxiety.", "Distinguish ordinary situational stress from a condition requiring assessment.", "Consider practical coping and support options."], "questions": ["Which details describe the student’s experience, and which would be assumptions?", "How might avoidance maintain worry over time?", "What additional information would a qualified professional need before making any diagnosis?"], "concepts": ["Anxiety", "Stress", "Avoidance", "Coping"]},
-    {"id": "clinical-14", "title": "The Routine That Became a Rule", "category": "Clinical & Health Psychology", "level": "Intermediate", "tags": ["compulsions", "uncertainty", "OCD concepts"], "summary": "A person feels compelled to repeat a checking routine to reduce distress.", "scenario": "A fictional adult repeatedly checks whether the front door is locked. The first check is practical, but doubt returns and the person repeats the action several times. The routine takes increasingly long and causes lateness. The scenario illustrates concepts associated with obsessions and compulsions; it is not sufficient to diagnose obsessive-compulsive disorder.", "objectives": ["Describe the difference between an intrusive thought and a repetitive behaviour.", "Explain how short-term relief can reinforce a cycle.", "Recognise the need for careful clinical assessment."], "questions": ["What makes the checking interfere with daily functioning?", "How might reassurance or repeated checking affect the cycle?", "Why is a detailed assessment necessary before assigning a diagnosis?"], "concepts": ["Obsessive-Compulsive Disorder", "Reinforcement", "Anxiety", "Clinical Assessment"]},
-    {"id": "clinical-15", "title": "Low Energy, Lost Interest", "category": "Clinical & Health Psychology", "level": "Intermediate", "tags": ["mood", "depression", "functioning"], "summary": "A student experiences a sustained change in mood, energy and engagement.", "scenario": "Over several weeks, a student who previously enjoyed music and meeting friends becomes withdrawn, tired and less able to concentrate. Their sleep pattern changes and assignments become difficult to complete. A trusted person listens without judgment and encourages them to contact a qualified mental health professional. The vignette does not establish a diagnosis.", "objectives": ["Recognise that mood concerns can affect several areas of functioning.", "Identify why duration, severity and context matter in assessment.", "Discuss supportive, non-stigmatising responses."], "questions": ["Which changes are reported in mood, behaviour and functioning?", "What information about duration and safety would need careful, sensitive assessment?", "How can a friend offer support without attempting to diagnose?"], "concepts": ["Depression", "Mood", "Social Support", "Clinical Assessment"]},
-    {"id": "clinical-16", "title": "The Sudden Wave", "category": "Clinical & Health Psychology", "level": "Intermediate", "tags": ["panic symptoms", "body sensations", "interpretation"], "summary": "A person interprets sudden bodily sensations as signs of immediate danger.", "scenario": "While travelling on a crowded bus, a fictional commuter notices a rapid heartbeat, dizziness and breathlessness. The sensations feel frightening, and the person leaves the bus. A medical cause should not be ruled out from a story. If episodes recur, a healthcare professional can assess physical and psychological factors.", "objectives": ["Describe the interaction between bodily sensations and threat interpretation.", "Avoid assuming that all physical symptoms are psychological.", "Identify appropriate routes to professional assessment."], "questions": ["What did the commuter experience physically and emotionally?", "Why should physical explanations be considered as well?", "What supportive response could reduce stigma and encourage assessment?"], "concepts": ["Fear", "Anxiety", "Interoception", "Panic"]},
-    {"id": "clinical-17", "title": "The Unwanted Image", "category": "Clinical & Health Psychology", "level": "Intermediate", "tags": ["intrusive thoughts", "stigma", "thought-action distinction"], "summary": "A person becomes distressed by an unwanted thought and mistakes its presence for intent.", "scenario": "A fictional student experiences an upsetting, unwanted mental image and becomes frightened that having the thought means they want it to happen. They do not act on it and feel ashamed to discuss it. The case invites discussion of intrusive thoughts, thought-action fusion and the importance of compassionate assessment rather than judging a person by mental content alone.", "objectives": ["Distinguish a thought from an intention or action.", "Explain why intrusive thoughts can be distressing.", "Discuss how stigma can prevent help-seeking."], "questions": ["What assumptions does the student make about the meaning of the thought?", "Why is it inaccurate to infer intent from the mere presence of an unwanted thought?", "How could a supportive conversation encourage appropriate help?"], "concepts": ["Intrusive Thoughts", "Cognition", "Stigma", "Thought-Action Fusion"]},
-    {"id": "cognitive-18", "title": "The Distracted Reader", "category": "Cognition & Memory", "level": "Beginner", "tags": ["attention", "multitasking", "cognitive load"], "summary": "Frequent notifications interrupt a student’s reading and reduce comprehension.", "scenario": "A student reads a chapter while responding to messages and switching between tabs. After an hour, the student has covered many pages but cannot summarize the argument. In a later session, notifications are silenced and reading is divided into focused intervals with brief notes.", "objectives": ["Explain selective and sustained attention.", "Discuss task switching and cognitive load.", "Identify environmental changes that support concentration."], "questions": ["Was the student truly performing several demanding tasks simultaneously?", "How might interruptions affect encoding and comprehension?", "Suggest a way to evaluate whether the revised routine helps."], "concepts": ["Attention", "Working Memory", "Cognitive Load", "Encoding"]},
-    {"id": "cognitive-19", "title": "The Familiar Face", "category": "Cognition & Memory", "level": "Beginner", "tags": ["recognition", "recall", "memory retrieval"], "summary": "A person recognises a face but cannot retrieve the person’s name.", "scenario": "At a campus event, a student immediately recognises a former classmate but cannot remember their name. When another person says the first syllable, the name comes to mind. The experience illustrates how recognition cues can support retrieval.", "objectives": ["Differentiate recognition and recall.", "Explain how retrieval cues can support memory.", "Describe why memory access can vary by context."], "questions": ["Which part of remembering was successful and which was difficult?", "Why might a partial cue help?", "Create an example of a useful retrieval cue for studying."], "concepts": ["Recall", "Recognition", "Retrieval Cue", "Long-Term Memory"]},
-    {"id": "cognitive-20", "title": "The Misleading Headline", "category": "Cognition & Memory", "level": "Intermediate", "tags": ["confirmation bias", "media literacy", "judgment"], "summary": "A reader selectively notices information that supports an existing opinion.", "scenario": "A student strongly believes that one study method is always best. While reading online, they share posts praising it and ignore careful evidence showing that effectiveness depends on the learner and task. A class discussion introduces the idea of actively looking for disconfirming evidence and checking source quality.", "objectives": ["Define confirmation bias.", "Explain selective exposure and evaluation of evidence.", "Practise balanced evaluation of claims."], "questions": ["Which information did the student attend to or ignore?", "How could the student search for evidence that challenges the belief?", "What features make a research source more trustworthy?"], "concepts": ["Confirmation Bias", "Heuristic", "Critical Thinking", "Source Evaluation"]},
-    {"id": "cognitive-21", "title": "The Mental Rotation Task", "category": "Cognition & Memory", "level": "Intermediate", "tags": ["spatial cognition", "mental imagery", "individual differences"], "summary": "Participants differ in how easily they imagine rotating objects.", "scenario": "In a classroom activity, students decide whether pairs of three-dimensional shapes are the same object viewed from different angles. Some respond quickly, while others rotate paper models or sketch the shapes. The instructor explains that performance can depend on strategy, experience and task design.", "objectives": ["Describe mental imagery and spatial reasoning.", "Recognise individual differences in strategy.", "Avoid treating one task as a complete measure of intelligence."], "questions": ["What strategies did participants use?", "What factors besides ability might influence response time?", "How could the activity be redesigned to compare strategies fairly?"], "concepts": ["Perception", "Mental Imagery", "Reaction Time", "Individual Differences"]},
-    {"id": "development-22", "title": "The Comforting Caregiver", "category": "Developmental Psychology", "level": "Beginner", "tags": ["attachment", "caregiving", "development"], "summary": "A young child seeks a familiar caregiver when distressed and explores after feeling secure.", "scenario": "During a new playgroup, a young child initially stays close to a familiar caregiver. After reassurance, the child gradually explores toys and returns for brief contact. The vignette illustrates attachment-related behaviour, while recognising that a single observation cannot classify a child’s attachment pattern.", "objectives": ["Describe the secure-base concept.", "Explain why attachment is assessed across patterns and contexts.", "Avoid labelling children from isolated observations."], "questions": ["What behaviours suggest seeking proximity and exploration?", "What additional observations would be needed for a careful developmental interpretation?", "How can caregivers provide predictable and responsive support?"], "concepts": ["Attachment", "Development", "Secure Base", "Observation"]},
-    {"id": "development-23", "title": "The Adolescent Peer Group", "category": "Developmental Psychology", "level": "Intermediate", "tags": ["adolescence", "peer influence", "identity"], "summary": "A teenager balances peer acceptance with personal preferences.", "scenario": "A teenager joins a group activity despite preferring another option, partly because friends are enthusiastic. Later, the teenager reflects on whether the choice matched personal values. The case explores peer influence without assuming that all peer influence is negative.", "objectives": ["Discuss peer influence during adolescence.", "Explain identity exploration and social belonging.", "Consider supportive ways to encourage independent decision-making."], "questions": ["What social rewards might influence the teenager’s choice?", "How can peer groups support positive as well as risky behaviour?", "What questions could help the teenager reflect without judgment?"], "concepts": ["Adolescence", "Conformity", "Identity", "Social Norm"]},
-    {"id": "development-24", "title": "The Language Leap", "category": "Developmental Psychology", "level": "Beginner", "tags": ["language development", "interaction", "scaffolding"], "summary": "A child learns new words through shared attention and responsive conversation.", "scenario": "A caregiver names objects during a shared picture-book activity, pauses for the child to respond and expands short phrases into fuller sentences. Over time, the child begins using more words during play. The case highlights interaction and language-rich environments, not a single universal timetable.", "objectives": ["Describe the role of social interaction in language learning.", "Explain joint attention and scaffolding.", "Recognise variation in developmental pathways."], "questions": ["How does the caregiver invite participation?", "What is the difference between correcting and expanding a child’s utterance?", "Why should developmental concerns be considered in context?"], "concepts": ["Language Development", "Joint Attention", "Scaffolding", "Development"]},
-    {"id": "development-25", "title": "The Ageing Learner", "category": "Developmental Psychology", "level": "Intermediate", "tags": ["lifespan development", "learning", "age stereotypes"], "summary": "An older adult learns a new digital skill when instruction is paced and relevant.", "scenario": "A retired adult joins a community class to learn video calling. The first sessions feel confusing, but the instructor uses demonstrations, repetition and practice with familiar tasks. The learner becomes more confident. The case challenges stereotypes that older adults cannot learn new skills.", "objectives": ["Explain lifelong learning and plasticity.", "Identify how instruction can accommodate different learning needs.", "Critically examine age-based stereotypes."], "questions": ["Which teaching strategies supported learning?", "How could prior experience be used as a resource?", "Why is it inaccurate to generalise from age alone?"], "concepts": ["Lifespan Development", "Neuroplasticity", "Stereotype", "Learning"]},
-    {"id": "social-26", "title": "The Bystander Moment", "category": "Social Psychology", "level": "Intermediate", "tags": ["bystander effect", "helping", "diffusion of responsibility"], "summary": "Several people notice a minor emergency but each assumes someone else will act.", "scenario": "At a crowded station, a passenger drops belongings and appears unwell. Several people look on, each uncertain whether help is needed. One person directly asks if assistance is required and alerts station staff. The example illustrates how ambiguity and shared responsibility can delay helping.", "objectives": ["Explain diffusion of responsibility.", "Identify how ambiguity affects helping behaviour.", "Describe practical ways to make requests for help specific."], "questions": ["What may have prevented immediate action?", "How did the direct question change the situation?", "What could a bystander safely do in a similar real situation?"], "concepts": ["Bystander Effect", "Prosocial Behaviour", "Diffusion of Responsibility", "Social Influence"]},
-    {"id": "social-27", "title": "The In-Group Advantage", "category": "Social Psychology", "level": "Intermediate", "tags": ["social identity", "in-group bias", "group membership"], "summary": "A committee gives more attention to ideas from familiar group members.", "scenario": "A student committee is selecting proposals. Members repeatedly praise suggestions from their own department and scrutinise proposals from another department more harshly, even when the proposals have similar merit. A facilitator introduces anonymous review criteria.", "objectives": ["Explain social identity and in-group bias.", "Identify how group membership can influence evaluation.", "Consider procedures that make decisions fairer."], "questions": ["What evidence suggests unequal evaluation?", "How might shared identity shape trust and attention?", "What safeguards could improve fairness?"], "concepts": ["Social Identity", "In-Group Bias", "Stereotype", "Decision Making"]},
-    {"id": "social-28", "title": "The Rumour Chain", "category": "Social Psychology", "level": "Beginner", "tags": ["rumour", "social transmission", "misinformation"], "summary": "A vague statement changes as it is repeated through a peer network.", "scenario": "A student hears that a class schedule may change. When retold, the uncertain possibility becomes a definite announcement. Several people share the claim before checking the official notice. The case demonstrates how information can be altered during social transmission.", "objectives": ["Explain how rumours spread under uncertainty.", "Differentiate verified information from inference.", "Identify responsible information-checking habits."], "questions": ["At what point did uncertainty disappear from the story?", "Why might people pass on unverified information?", "What would be a reliable verification step?"], "concepts": ["Rumour", "Social Influence", "Misinformation", "Critical Thinking"]},
-    {"id": "social-29", "title": "The Norm Nobody Announced", "category": "Social Psychology", "level": "Beginner", "tags": ["social norms", "culture", "behaviour"], "summary": "New students learn unwritten classroom expectations by observing peers.", "scenario": "A student entering a new class is unsure whether questions are welcomed during lectures. They observe that classmates wait until the end, so they do the same. Later, the instructor explicitly invites questions throughout the session. The case illustrates descriptive and injunctive norms.", "objectives": ["Differentiate descriptive and injunctive norms.", "Explain how observation shapes behaviour in unfamiliar settings.", "Discuss how leaders communicate inclusive norms."], "questions": ["Which behaviour was observed as common?", "What message did the instructor later communicate?", "How could classroom norms be made explicit?"], "concepts": ["Social Norm", "Conformity", "Culture", "Observational Learning"]},
-    {"id": "personality-30", "title": "The Careful Planner", "category": "Personality & Motivation", "level": "Beginner", "tags": ["personality traits", "conscientiousness", "individual differences"], "summary": "A student’s planning style helps in some tasks but becomes rigid in others.", "scenario": "One student uses detailed schedules and checks every task. This supports reliable preparation, but unexpected changes cause frustration. A peer prefers flexible planning and adapts quickly, though sometimes forgets deadlines. The comparison illustrates that traits can have strengths and trade-offs depending on context.", "objectives": ["Describe personality traits as dimensions of individual differences.", "Avoid treating traits as fixed labels or moral judgments.", "Explain person–environment interaction."], "questions": ["What are the advantages and limitations of each planning style?", "How might context change whether a trait is helpful?", "What flexible strategy could each student practise?"], "concepts": ["Personality", "Trait", "Conscientiousness", "Individual Differences"]},
-    {"id": "personality-31", "title": "The Confidence Gap", "category": "Personality & Motivation", "level": "Intermediate", "tags": ["self-efficacy", "motivation", "mastery experience"], "summary": "A learner’s belief in capability changes after manageable successes.", "scenario": "A student avoids speaking in seminars because they expect to perform poorly. A mentor suggests preparing one question in advance and contributing once in a small group. After several successful attempts, the student feels more capable and gradually participates in larger discussions.", "objectives": ["Define self-efficacy.", "Explain mastery experiences and gradual goals.", "Distinguish confidence from demonstrated skill."], "questions": ["What experiences changed the student’s belief?", "How did the mentor reduce the difficulty of the first step?", "How could progress be measured objectively?"], "concepts": ["Self-Efficacy", "Motivation", "Mastery Experience", "Goal Setting"]},
-    {"id": "personality-32", "title": "The Feedback Reaction", "category": "Personality & Motivation", "level": "Intermediate", "tags": ["attribution", "mindset", "feedback"], "summary": "Two students interpret the same feedback differently and respond in different ways.", "scenario": "Two students receive feedback that their essays need clearer evidence. One treats the comments as information for revision; the other interprets them as proof of having no ability. A tutor models how to convert broad criticism into specific, actionable steps.", "objectives": ["Explain how attribution influences responses to feedback.", "Discuss growth-oriented interpretations without oversimplifying effort.", "Practise translating feedback into a plan."], "questions": ["What different meanings did the students assign to the feedback?", "Why is “just work harder” not always sufficient advice?", "Rewrite one comment as a specific revision goal."], "concepts": ["Attribution", "Growth Mindset", "Self-Efficacy", "Feedback"]},
-    {"id": "health-33", "title": "The Sleep and Screen Cycle", "category": "Health Psychology", "level": "Beginner", "tags": ["sleep", "habits", "health behaviour"], "summary": "Late-night screen use and irregular routines are associated with daytime tiredness.", "scenario": "A student stays online late, sleeps at different times and struggles to wake for morning classes. They experiment with a consistent wind-down routine and placing the phone away from the bed. The case considers behaviour patterns without claiming that one change will solve every sleep problem.", "objectives": ["Describe behavioural and environmental influences on sleep routines.", "Distinguish association from proof of causation.", "Identify realistic habit adjustments."], "questions": ["Which parts of the routine may be relevant to sleep timing?", "What other factors could affect tiredness?", "How could the student monitor changes without becoming preoccupied?"], "concepts": ["Sleep", "Health Behaviour", "Habit", "Self-Regulation"]},
-    {"id": "health-34", "title": "The Missed Medication Reminder", "category": "Health Psychology", "level": "Intermediate", "tags": ["adherence", "habit cues", "health communication"], "summary": "A patient forgets doses because instructions and daily routines are unclear.", "scenario": "In a fictional educational scenario, an adult prescribed a regular medicine sometimes forgets doses when work shifts change. A healthcare professional checks understanding, discusses safe reminder options and clarifies what to do after a missed dose using the prescriber’s instructions. The case does not advise changing medication independently.", "objectives": ["Explain factors that can influence treatment adherence.", "Discuss clear communication and shared problem-solving.", "Recognise that medication questions should be directed to a qualified professional."], "questions": ["Which practical barriers contribute to missed doses?", "How could reminders be matched to the person’s routine?", "Why should the person not double a dose unless instructed by a clinician?"], "concepts": ["Adherence", "Health Communication", "Habit Cue", "Shared Decision-Making"]},
-    {"id": "health-35", "title": "The Pain That Changes Plans", "category": "Health Psychology", "level": "Intermediate", "tags": ["pain", "biopsychosocial model", "coping"], "summary": "Persistent pain affects mood, activity and social participation.", "scenario": "A fictional adult with recurring pain begins declining social invitations and feels frustrated by reduced activity. A healthcare team considers physical, psychological and social factors and collaborates on a paced activity plan. The scenario avoids implying that pain is imaginary or caused only by thoughts.", "objectives": ["Explain the biopsychosocial model of health.", "Recognise interactions among pain, mood and activity.", "Discuss respectful, multidisciplinary support."], "questions": ["What physical, emotional and social factors appear in the scenario?", "Why is it harmful to dismiss pain as “all in the mind”?", "What questions could support collaborative care planning?"], "concepts": ["Biopsychosocial Model", "Pain", "Coping", "Social Support"]},
-    {"id": "biological-36", "title": "A Signal Across the Synapse", "category": "Biological Psychology", "level": "Beginner", "tags": ["neurons", "synapse", "neurotransmission"], "summary": "A classroom model demonstrates how neurons communicate.", "scenario": "Students build a simple model showing a neuron receiving input, generating an electrical signal and communicating with another cell at a synapse using chemical messengers. The instructor clarifies that the model simplifies complex neural processes and that neurotransmitters have varied effects depending on receptors and circuits.", "objectives": ["Identify basic parts of a neuron.", "Describe synaptic transmission at an introductory level.", "Recognise the limits of simplified models."], "questions": ["What is the role of the axon and synapse in the model?", "Why can the same neurotransmitter have different effects in different circuits?", "Which details are simplified or omitted?"], "concepts": ["Neuron", "Synapse", "Neurotransmitter", "Nervous System"]},
-    {"id": "biological-37", "title": "The Brain After Practice", "category": "Biological Psychology", "level": "Intermediate", "tags": ["neuroplasticity", "learning", "practice"], "summary": "Repeated practice is associated with improved performance and changes in neural functioning.", "scenario": "A music learner practises a difficult sequence over several weeks. Movements become smoother and the learner needs less conscious effort. The instructor uses the example to discuss experience-dependent plasticity while cautioning that behavioural improvement alone does not reveal a specific brain change in an individual.", "objectives": ["Define neuroplasticity.", "Explain how practice can shape learning.", "Distinguish general scientific principles from claims about an individual brain."], "questions": ["What changed in the learner’s performance?", "Why can we not infer a precise neural change from this observation alone?", "How might sleep and feedback contribute to skill learning?"], "concepts": ["Neuroplasticity", "Learning", "Motor Skill", "Practice"]},
-    {"id": "biological-38", "title": "The Body Clock", "category": "Biological Psychology", "level": "Intermediate", "tags": ["circadian rhythm", "sleep", "biological rhythms"], "summary": "A changing schedule disrupts a student’s usual sleep-wake timing.", "scenario": "A student alternates between early classes and late-night study sessions. They find it difficult to fall asleep at the desired time and feel sleepy during morning lectures. A class discussion explores circadian rhythms, light exposure and regular schedules, while noting that persistent sleep difficulties may need professional assessment.", "objectives": ["Describe circadian rhythms.", "Explain how light and timing cues can influence sleep-wake patterns.", "Avoid assuming that all sleep problems have one cause."], "questions": ["Which schedule features may conflict with the student’s biological timing?", "What role can light exposure play?", "What additional factors should be considered?"], "concepts": ["Circadian Rhythm", "Sleep", "Biological Psychology", "Homeostasis"]},
-    {"id": "research-39", "title": "The Correlation Confusion", "category": "Research Methods & Ethics", "level": "Beginner", "tags": ["correlation", "causation", "research interpretation"], "summary": "A report claims that screen time causes lower grades based only on a correlation.", "scenario": "A class survey finds that students reporting more screen time also report lower average study hours. A draft report claims that screen time causes poor academic performance. A research methods instructor asks students to consider other variables, measurement quality and alternative explanations.", "objectives": ["Interpret a correlation cautiously.", "Differentiate association from causation.", "Identify possible confounding variables."], "questions": ["What does the observed relationship actually show?", "What third variables might influence both measures?", "What research design could better examine causal explanations?"], "concepts": ["Correlation", "Causation", "Confounding Variable", "Research Design"]},
-    {"id": "research-40", "title": "The Interview That Leads", "category": "Research Methods & Ethics", "level": "Intermediate", "tags": ["leading questions", "interviews", "measurement bias"], "summary": "An interviewer’s wording influences the answers participants give.", "scenario": "A student interviewer asks, “How stressful was the unfair new timetable?” Participants may feel pushed toward describing the timetable negatively. The supervisor helps rewrite the question neutrally and pilot it with a small group.", "objectives": ["Identify leading or loaded wording.", "Explain how question design affects data quality.", "Practise neutral interviewing."], "questions": ["Which words in the original question imply a judgment?", "Rewrite the question in a neutral form.", "How could pilot testing reveal problems?"], "concepts": ["Questionnaire", "Interview", "Response Bias", "Validity"]},
-    {"id": "research-41", "title": "The Small Sample Claim", "category": "Research Methods & Ethics", "level": "Beginner", "tags": ["sampling", "generalisation", "research literacy"], "summary": "A small convenience sample is presented as representing an entire population.", "scenario": "A student interviews eight volunteers from one tutorial group and concludes that all university students prefer online examinations. The teacher explains the limits of convenience sampling and asks the student to narrow the claim or design a more representative study.", "objectives": ["Describe convenience sampling.", "Explain limits on generalisation.", "Match conclusions to the sample and design."], "questions": ["Who was included and who may be missing?", "What conclusion is justified by these data?", "How might a broader sampling strategy be developed?"], "concepts": ["Sampling", "Population", "Generalisation", "External Validity"]},
-    {"id": "research-42", "title": "The Consent Conversation", "category": "Research Methods & Ethics", "level": "Intermediate", "tags": ["informed consent", "voluntary participation", "ethics"], "summary": "A participant agrees to a study without understanding its purpose or right to withdraw.", "scenario": "A researcher quickly asks classmates to sign a form but does not explain the study, foreseeable discomfort or how data will be used. A supervisor pauses recruitment and requires a clear information sheet and consent process before data collection continues.", "objectives": ["Explain informed consent.", "Discuss voluntary participation and withdrawal.", "Identify information participants should receive."], "questions": ["Why is a signature alone not enough?", "What should participants know before deciding?", "How should the researcher respond if someone declines?"], "concepts": ["Informed Consent", "Research Ethics", "Confidentiality", "Voluntary Participation"]},
-    {"id": "research-43", "title": "The Anonymous Dataset", "category": "Research Methods & Ethics", "level": "Intermediate", "tags": ["privacy", "confidentiality", "data minimisation"], "summary": "A student researcher collects identifying information that is unnecessary for the study.", "scenario": "A survey about study habits requests full names, phone numbers and exact addresses even though the research question only needs broad age ranges and study routines. A mentor recommends collecting only necessary data, explaining data handling and protecting stored responses.", "objectives": ["Differentiate anonymity and confidentiality.", "Explain data minimisation.", "Identify basic safeguards for research data."], "questions": ["Which data fields are unnecessary?", "Can the proposed dataset truly be called anonymous?", "What safeguards should be described to participants?"], "concepts": ["Confidentiality", "Anonymity", "Data Minimisation", "Research Ethics"]},
-    {"id": "education-44", "title": "The Feedback That Teaches", "category": "Educational Psychology", "level": "Beginner", "tags": ["formative assessment", "feedback", "learning"], "summary": "Frequent specific feedback helps a learner identify the next step.", "scenario": "A teacher gives a student only a final grade on a series of writing tasks. The student does not know how to improve. The teacher later adds brief comments linked to criteria and allows revision. The student begins to identify recurring strengths and areas for development.", "objectives": ["Define formative assessment.", "Explain features of useful feedback.", "Connect feedback with self-regulated learning."], "questions": ["Why was the grade alone insufficient?", "Which feedback is specific and actionable?", "How could the student use feedback in the next task?"], "concepts": ["Formative Assessment", "Feedback", "Self-Regulation", "Learning"]},
-    {"id": "education-45", "title": "Different Ways to Participate", "category": "Educational Psychology", "level": "Intermediate", "tags": ["inclusive teaching", "accessibility", "learning environment"], "summary": "A teacher varies participation methods so more students can contribute.", "scenario": "In a seminar, only the quickest speakers usually contribute. The teacher adds short individual reflection, paired discussion and anonymous question submission before whole-class discussion. Participation broadens and the teacher gains a clearer picture of student understanding.", "objectives": ["Explain how learning environments shape participation.", "Discuss inclusive instructional strategies.", "Avoid assuming that silence means lack of knowledge."], "questions": ["Which barriers may have limited participation?", "How do the new formats create different opportunities?", "How could the teacher evaluate whether inclusion improved?"], "concepts": ["Inclusive Education", "Motivation", "Participation", "Assessment"]},
-    {"id": "relationship-46", "title": "Listening Without Fixing", "category": "Relationships & Communication", "level": "Beginner", "tags": ["active listening", "empathy", "support"], "summary": "A friend needs understanding before advice.", "scenario": "A student tells a friend about a difficult family disagreement. The friend immediately offers solutions, but the student becomes quieter. The friend then pauses, reflects what they heard and asks whether the student wants listening, practical ideas or help finding support.", "objectives": ["Describe active listening.", "Differentiate empathy from agreeing with every claim.", "Practise asking what kind of support is wanted."], "questions": ["How did the first response affect the conversation?", "What did the second response communicate?", "Write an open-ended question that invites the speaker to continue."], "concepts": ["Empathy", "Active Listening", "Communication", "Social Support"]},
-    {"id": "relationship-47", "title": "The Boundary Conversation", "category": "Relationships & Communication", "level": "Intermediate", "tags": ["boundaries", "assertiveness", "conflict"], "summary": "A student communicates limits around time and availability.", "scenario": "A student is repeatedly asked to complete a group member’s work at short notice. Instead of agreeing and becoming resentful, the student explains what they can contribute and what they cannot take responsibility for. The group negotiates clearer task ownership.", "objectives": ["Define interpersonal boundaries.", "Differentiate assertive, passive and aggressive communication.", "Consider how clear expectations prevent conflict."], "questions": ["What boundary did the student communicate?", "How was the message assertive rather than hostile?", "What agreement could make responsibilities clearer?"], "concepts": ["Assertiveness", "Boundaries", "Conflict Resolution", "Communication"]},
-    {"id": "work-48", "title": "The Team With No Roles", "category": "Work & Organisational Psychology", "level": "Intermediate", "tags": ["role ambiguity", "teamwork", "leadership"], "summary": "An unclear division of responsibility creates duplicated work and frustration.", "scenario": "A student project team begins work without assigning roles or deadlines. Two members create the same slides while another assumes someone else will contact the interview participant. The team pauses, lists tasks, assigns owners and agrees on check-in dates.", "objectives": ["Explain role ambiguity.", "Discuss coordination and shared goals.", "Identify simple practices for team accountability."], "questions": ["Which problems arose from unclear expectations?", "How did task ownership improve coordination?", "What should the team do if a deadline becomes unrealistic?"], "concepts": ["Role Ambiguity", "Teamwork", "Leadership", "Goal Setting"]},
-    {"id": "emotion-49", "title": "The Reappraisal Choice", "category": "Emotion & Motivation", "level": "Intermediate", "tags": ["emotion regulation", "reappraisal", "coping"], "summary": "A student changes how they interpret a challenging presentation.", "scenario": "Before presenting, a student interprets nervousness as proof that failure is certain. After discussing the situation with a mentor, the student considers another interpretation: nervousness may reflect that the task matters and preparation is underway. The feeling does not disappear, but the student can proceed with a plan.", "objectives": ["Define cognitive reappraisal.", "Explain that emotion regulation does not require suppressing every feeling.", "Identify when additional support may be useful."], "questions": ["What changed in the student’s interpretation?", "Does reappraisal guarantee that anxiety disappears?", "What practical preparation could accompany the new interpretation?"], "concepts": ["Emotion Regulation", "Reappraisal", "Anxiety", "Coping"]},
-    {"id": "ethics-50", "title": "The Confidentiality Dilemma", "category": "Research Methods & Ethics", "level": "Advanced", "tags": ["confidentiality", "professional ethics", "limits of confidentiality"], "summary": "A trainee must respond carefully when a disclosure raises a safety concern.", "scenario": "During a supervised educational placement, a trainee hears information that may indicate a serious safety risk. The trainee is unsure whether to keep the conversation entirely private. The supervisor explains that confidentiality has limits governed by professional standards, law, institutional policy and the nature of the risk. The trainee follows the established safeguarding procedure and seeks supervision rather than making an independent promise of secrecy.", "objectives": ["Explain why confidentiality is important but not absolute.", "Recognise the role of supervision and safeguarding procedures.", "Avoid giving universal legal rules without jurisdiction-specific guidance."], "questions": ["Why would promising absolute secrecy be inappropriate?", "What should guide the trainee’s next steps?", "How can the trainee communicate limits of confidentiality respectfully?"], "concepts": ["Confidentiality", "Professional Ethics", "Supervision", "Safeguarding"]},
-  ];
+  {
+    "id": "docx-01",
+    "title": "The Revision Loop",
+    "category": "Learning & Memory",
+    "level": "Beginner",
+    "tags": [
+      "Encoding",
+      "Retrieval practice",
+      "Spacing effect",
+      "Metacognition"
+    ],
+    "summary": "A first-year student spends hours highlighting and rereading chapters. The material feels familiar while the book is open, but the student…",
+    "scenario": "A first-year student spends hours highlighting and rereading chapters. The material feels familiar while the book is open, but the student struggles to explain it in a closed-book test. After trying short self-quizzes and spaced review, the student begins identifying what is and is not understood.",
+    "objectives": [
+      "Distinguish familiarity from successful retrieval.",
+      "Explain retrieval practice and spaced learning.",
+      "Connect study strategies with memory performance."
+    ],
+    "questions": [
+      "What is the difference between recognition and recall here?",
+      "Why can rereading create an illusion of mastery?",
+      "Design a one-week study plan using retrieval practice."
+    ],
+    "concepts": [
+      "Encoding",
+      "Retrieval practice",
+      "Spacing effect",
+      "Metacognition"
+    ]
+  },
+  {
+    "id": "docx-02",
+    "title": "Two Memories of One Event",
+    "category": "Cognitive Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Reconstructive memory",
+      "Suggestibility",
+      "Eyewitness memory",
+      "Source monitoring"
+    ],
+    "summary": "Two friends witness a brief disagreement at a crowded college event. Later, one remembers a shove while the other recalls only hurried movement.…",
+    "scenario": "Two friends witness a brief disagreement at a crowded college event. Later, one remembers a shove while the other recalls only hurried movement. Their accounts become more confident after discussing the event and reading online comments, although neither has checked independent evidence.",
+    "objectives": [
+      "Describe memory as reconstructive.",
+      "Identify possible effects of suggestion and post-event information.",
+      "Separate confidence from accuracy."
+    ],
+    "questions": [
+      "What could explain the different accounts?",
+      "How might leading questions alter later reports?",
+      "How could an interviewer reduce memory contamination?"
+    ],
+    "concepts": [
+      "Reconstructive memory",
+      "Suggestibility",
+      "Eyewitness memory",
+      "Source monitoring"
+    ]
+  },
+  {
+    "id": "docx-03",
+    "title": "The Silent Seminar",
+    "category": "Social Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Conformity",
+      "Normative influence",
+      "Informational influence",
+      "Group norms"
+    ],
+    "summary": "In a seminar, most students support one interpretation of a topic. A student who initially disagrees remains quiet, partly to avoid standing out…",
+    "scenario": "In a seminar, most students support one interpretation of a topic. A student who initially disagrees remains quiet, partly to avoid standing out and partly because the majority sounds certain. After class, the student shares the alternative view privately.",
+    "objectives": [
+      "Differentiate normative and informational social influence.",
+      "Explain how group norms shape public responses.",
+      "Identify ways to encourage independent expression."
+    ],
+    "questions": [
+      "What suggests normative influence?",
+      "Could informational influence also be present?",
+      "How could a teacher invite disagreement safely?"
+    ],
+    "concepts": [
+      "Conformity",
+      "Normative influence",
+      "Informational influence",
+      "Group norms"
+    ]
+  },
+  {
+    "id": "docx-04",
+    "title": "Learning With a Little Help",
+    "category": "Developmental Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Scaffolding",
+      "Zone of Proximal Development",
+      "Guided participation",
+      "Cognitive development"
+    ],
+    "summary": "A learner cannot complete a multi-step puzzle independently. An older sibling demonstrates the first step, offers hints when needed, and…",
+    "scenario": "A learner cannot complete a multi-step puzzle independently. An older sibling demonstrates the first step, offers hints when needed, and gradually withdraws support. The learner eventually completes a similar puzzle alone and explains the process.",
+    "objectives": [
+      "Explain scaffolding and guided learning.",
+      "Describe the Zone of Proximal Development.",
+      "Distinguish supported from independent performance."
+    ],
+    "questions": [
+      "How did the support change over time?",
+      "What would excessive help look like?",
+      "How could a teacher assess independent mastery?"
+    ],
+    "concepts": [
+      "Scaffolding",
+      "Zone of Proximal Development",
+      "Guided participation",
+      "Cognitive development"
+    ]
+  },
+  {
+    "id": "docx-05",
+    "title": "The First Impression Trap",
+    "category": "Cognitive & Social Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "First impressions",
+      "Confirmation bias",
+      "Attribution",
+      "Person perception"
+    ],
+    "summary": "A project group meets a new member who speaks little in the first meeting. Several members label the person uninterested. Later, the member…",
+    "scenario": "A project group meets a new member who speaks little in the first meeting. Several members label the person uninterested. Later, the member submits careful research and offers useful ideas, but some teammates continue interpreting quiet behaviour as disengagement.",
+    "objectives": [
+      "Explain how first impressions influence later judgments.",
+      "Identify confirmation bias and attribution processes.",
+      "Consider ways to revise an initial judgment."
+    ],
+    "questions": [
+      "Which observations support or contradict the first impression?",
+      "How might confirmation bias operate?",
+      "What additional information would be fair to gather?"
+    ],
+    "concepts": [
+      "First impressions",
+      "Confirmation bias",
+      "Attribution",
+      "Person perception"
+    ]
+  },
+  {
+    "id": "docx-06",
+    "title": "The Deadline Spiral",
+    "category": "Stress & Health Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Stress",
+      "Avoidance",
+      "Coping",
+      "Sleep"
+    ],
+    "summary": "A student delays starting an assignment because it feels overwhelming. As the deadline approaches, worry increases, sleep decreases, and the…",
+    "scenario": "A student delays starting an assignment because it feels overwhelming. As the deadline approaches, worry increases, sleep decreases, and the student avoids checking course messages. A small task list and a conversation with a tutor help the student begin.",
+    "objectives": [
+      "Identify a possible avoidance cycle.",
+      "Describe links between stress, sleep and concentration.",
+      "Suggest practical, proportionate coping strategies."
+    ],
+    "questions": [
+      "How does avoidance maintain the problem?",
+      "Which part of the cycle could be interrupted first?",
+      "What support could make the plan manageable?"
+    ],
+    "concepts": [
+      "Stress",
+      "Avoidance",
+      "Coping",
+      "Sleep"
+    ]
+  },
+  {
+    "id": "docx-07",
+    "title": "The Helpful Group That Becomes an Echo",
+    "category": "Social Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Groupthink",
+      "Group decision-making",
+      "Leadership",
+      "Dissent"
+    ],
+    "summary": "A student club initially welcomes debate. Over time, members begin agreeing quickly with the most influential member. Concerns are discussed…",
+    "scenario": "A student club initially welcomes debate. Over time, members begin agreeing quickly with the most influential member. Concerns are discussed privately rather than in meetings, and the group makes a poorly examined decision.",
+    "objectives": [
+      "Describe groupthink and its warning signs.",
+      "Explain how leadership can affect dissent.",
+      "Recommend decision-making safeguards."
+    ],
+    "questions": [
+      "Which warning signs appear in the scenario?",
+      "How could a leader invite dissent?",
+      "What structured process could improve the decision?"
+    ],
+    "concepts": [
+      "Groupthink",
+      "Group decision-making",
+      "Leadership",
+      "Dissent"
+    ]
+  },
+  {
+    "id": "docx-08",
+    "title": "Remembering the Wrong Room",
+    "category": "Cognitive Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Source monitoring",
+      "Context memory",
+      "Prospective memory",
+      "Encoding"
+    ],
+    "summary": "A student remembers placing a notebook in the library, but later finds it in a classroom. The student had visited both places while preparing…",
+    "scenario": "A student remembers placing a notebook in the library, but later finds it in a classroom. The student had visited both places while preparing for exams and remembers the action but confuses its context.",
+    "objectives": [
+      "Explain source-monitoring errors.",
+      "Distinguish memory for content from memory for context.",
+      "Identify everyday strategies that support prospective memory."
+    ],
+    "questions": [
+      "What might have been remembered accurately?",
+      "Why could the location be confused?",
+      "What routine could reduce similar errors?"
+    ],
+    "concepts": [
+      "Source monitoring",
+      "Context memory",
+      "Prospective memory",
+      "Encoding"
+    ]
+  },
+  {
+    "id": "docx-09",
+    "title": "The Bystander Pause",
+    "category": "Social Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Bystander effect",
+      "Diffusion of responsibility",
+      "Prosocial behaviour",
+      "Pluralistic ignorance"
+    ],
+    "summary": "In a busy corridor, a student drops several books and appears distressed. Many people notice, but each assumes someone else will help. One…",
+    "scenario": "In a busy corridor, a student drops several books and appears distressed. Many people notice, but each assumes someone else will help. One passer-by finally asks whether assistance is needed.",
+    "objectives": [
+      "Explain diffusion of responsibility.",
+      "Describe factors that influence helping behaviour.",
+      "Identify practical ways to make help more likely."
+    ],
+    "questions": [
+      "Why might people hesitate when others are present?",
+      "How could a specific request change the situation?",
+      "What could a witness safely do first?"
+    ],
+    "concepts": [
+      "Bystander effect",
+      "Diffusion of responsibility",
+      "Prosocial behaviour",
+      "Pluralistic ignorance"
+    ]
+  },
+  {
+    "id": "docx-10",
+    "title": "The Two-Task Problem",
+    "category": "Cognitive Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Attention",
+      "Working memory",
+      "Task switching",
+      "Cognitive load"
+    ],
+    "summary": "A student tries to listen to an online lecture while replying to messages. The student later realises that both activities were completed poorly…",
+    "scenario": "A student tries to listen to an online lecture while replying to messages. The student later realises that both activities were completed poorly and that important lecture details were missed.",
+    "objectives": [
+      "Explain limits of attention and task switching.",
+      "Distinguish divided attention from rapid switching.",
+      "Suggest ways to reduce avoidable distraction."
+    ],
+    "questions": [
+      "Was the student truly processing both tasks equally?",
+      "What costs can task switching create?",
+      "Design a focused study environment."
+    ],
+    "concepts": [
+      "Attention",
+      "Working memory",
+      "Task switching",
+      "Cognitive load"
+    ]
+  },
+  {
+    "id": "docx-11",
+    "title": "A Label That Sticks",
+    "category": "Educational Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Self-efficacy",
+      "Expectancy effects",
+      "Growth mindset",
+      "Feedback"
+    ],
+    "summary": "After being described as weak in mathematics, a learner stops volunteering answers. The learner receives less practice and begins interpreting…",
+    "scenario": "After being described as weak in mathematics, a learner stops volunteering answers. The learner receives less practice and begins interpreting ordinary mistakes as proof of inability. A teacher later provides specific feedback and achievable challenges.",
+    "objectives": [
+      "Explain how expectations can affect performance.",
+      "Discuss self-efficacy and feedback.",
+      "Identify risks of fixed ability labels."
+    ],
+    "questions": [
+      "How could the label affect participation?",
+      "What makes feedback useful rather than vague?",
+      "How could progress be measured fairly?"
+    ],
+    "concepts": [
+      "Self-efficacy",
+      "Expectancy effects",
+      "Growth mindset",
+      "Feedback"
+    ]
+  },
+  {
+    "id": "docx-12",
+    "title": "The Helpful Reminder",
+    "category": "Cognitive Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Prospective memory",
+      "Executive function",
+      "Habit",
+      "External memory aids"
+    ],
+    "summary": "A student repeatedly forgets to submit small online tasks despite understanding the material. The student begins using calendar alerts and a…",
+    "scenario": "A student repeatedly forgets to submit small online tasks despite understanding the material. The student begins using calendar alerts and a consistent end-of-day checklist.",
+    "objectives": [
+      "Explain prospective memory.",
+      "Distinguish remembering information from remembering to act.",
+      "Evaluate external memory aids."
+    ],
+    "questions": [
+      "What kind of memory demand is involved?",
+      "Why might a stable routine help?",
+      "What are the limits of reminders?"
+    ],
+    "concepts": [
+      "Prospective memory",
+      "Executive function",
+      "Habit",
+      "External memory aids"
+    ]
+  },
+  {
+    "id": "docx-13",
+    "title": "The Interview That Felt Unfair",
+    "category": "Industrial & Organisational Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Implicit bias",
+      "Structured interview",
+      "Personnel selection",
+      "Reliability"
+    ],
+    "summary": "Two applicants have similar qualifications. An interviewer rates one more favourably because they attended the same college, while giving little…",
+    "scenario": "Two applicants have similar qualifications. An interviewer rates one more favourably because they attended the same college, while giving little attention to the structured scoring criteria.",
+    "objectives": [
+      "Identify potential interviewer bias.",
+      "Explain the value of structured interviews.",
+      "Recommend fairer selection procedures."
+    ],
+    "questions": [
+      "What bias may be operating?",
+      "How could standardised questions help?",
+      "Which safeguards should be documented?"
+    ],
+    "concepts": [
+      "Implicit bias",
+      "Structured interview",
+      "Personnel selection",
+      "Reliability"
+    ]
+  },
+  {
+    "id": "docx-14",
+    "title": "The Changing Friendship",
+    "category": "Interpersonal Relationships",
+    "level": "Beginner",
+    "tags": [
+      "Communication",
+      "Attribution",
+      "Relationship maintenance",
+      "Social support"
+    ],
+    "summary": "Two close friends begin spending less time together after joining different activities. One interprets the reduced contact as rejection, while…",
+    "scenario": "Two close friends begin spending less time together after joining different activities. One interprets the reduced contact as rejection, while the other assumes the friendship is secure and does not need frequent messages.",
+    "objectives": [
+      "Explain how expectations shape relationship interpretations.",
+      "Describe communication and relationship maintenance.",
+      "Generate non-accusatory ways to clarify expectations."
+    ],
+    "questions": [
+      "What assumptions are each friend making?",
+      "How could they discuss the change?",
+      "What does relationship maintenance look like here?"
+    ],
+    "concepts": [
+      "Communication",
+      "Attribution",
+      "Relationship maintenance",
+      "Social support"
+    ]
+  },
+  {
+    "id": "docx-15",
+    "title": "The Rumour Chain",
+    "category": "Social Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Rumour",
+      "Social influence",
+      "Source credibility",
+      "Information verification"
+    ],
+    "summary": "A message about a campus rule is forwarded through several student groups. Each retelling changes a detail, and students begin acting on an…",
+    "scenario": "A message about a campus rule is forwarded through several student groups. Each retelling changes a detail, and students begin acting on an unverified version before an official notice appears.",
+    "objectives": [
+      "Explain social transmission of information.",
+      "Identify how uncertainty and repetition can affect belief.",
+      "Recommend verification practices."
+    ],
+    "questions": [
+      "Why might the message change as it spreads?",
+      "Does repetition establish accuracy?",
+      "How should students verify the claim?"
+    ],
+    "concepts": [
+      "Rumour",
+      "Social influence",
+      "Source credibility",
+      "Information verification"
+    ]
+  },
+  {
+    "id": "docx-16",
+    "title": "The Overloaded Caregiver",
+    "category": "Health Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Caregiver burden",
+      "Stress",
+      "Social support",
+      "Coping"
+    ],
+    "summary": "A young adult helps care for a family member while attending classes and working part-time. The student reports fatigue and guilt about taking…",
+    "scenario": "A young adult helps care for a family member while attending classes and working part-time. The student reports fatigue and guilt about taking breaks. A relative helps organise tasks and the student explores available support services.",
+    "objectives": [
+      "Identify possible caregiver stressors.",
+      "Explain the role of social support.",
+      "Consider boundaries and sustainable coping."
+    ],
+    "questions": [
+      "Which demands appear to be competing?",
+      "How might practical support differ from emotional support?",
+      "What would a realistic support plan include?"
+    ],
+    "concepts": [
+      "Caregiver burden",
+      "Stress",
+      "Social support",
+      "Coping"
+    ]
+  },
+  {
+    "id": "docx-17",
+    "title": "The Unseen Audience",
+    "category": "Social Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Spotlight effect",
+      "Social anxiety",
+      "Self-consciousness",
+      "Classroom climate"
+    ],
+    "summary": "A student avoids asking a question in class because they assume everyone will judge it as foolish. After class, several peers reveal that they…",
+    "scenario": "A student avoids asking a question in class because they assume everyone will judge it as foolish. After class, several peers reveal that they had the same question.",
+    "objectives": [
+      "Explain the spotlight effect.",
+      "Discuss social-evaluative concerns.",
+      "Suggest ways to create a supportive classroom climate."
+    ],
+    "questions": [
+      "What did the student overestimate?",
+      "Why might peers share the same concern?",
+      "What could make questions easier to ask?"
+    ],
+    "concepts": [
+      "Spotlight effect",
+      "Social anxiety",
+      "Self-consciousness",
+      "Classroom climate"
+    ]
+  },
+  {
+    "id": "docx-18",
+    "title": "The Habit Cue",
+    "category": "Behavioural Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Habit",
+      "Reinforcement",
+      "Stimulus control",
+      "Behaviour change"
+    ],
+    "summary": "A person automatically checks a social-media app whenever a phone notification appears. They decide to silence non-essential alerts and keep the…",
+    "scenario": "A person automatically checks a social-media app whenever a phone notification appears. They decide to silence non-essential alerts and keep the phone away during study periods.",
+    "objectives": [
+      "Describe cue-routine patterns in habits.",
+      "Explain reinforcement and environmental cues.",
+      "Evaluate a simple behaviour-change plan."
+    ],
+    "questions": [
+      "What is the cue in the scenario?",
+      "How could the environment support change?",
+      "What measure would show whether the plan helps?"
+    ],
+    "concepts": [
+      "Habit",
+      "Reinforcement",
+      "Stimulus control",
+      "Behaviour change"
+    ]
+  },
+  {
+    "id": "docx-19",
+    "title": "The Missed Signal",
+    "category": "Interpersonal Communication",
+    "level": "Intermediate",
+    "tags": [
+      "Non-verbal communication",
+      "Active listening",
+      "Feedback",
+      "Interpersonal perception"
+    ],
+    "summary": "During a group project, one member says, 'It's fine,' but uses a tense tone and stops contributing. Teammates interpret the message differently…",
+    "scenario": "During a group project, one member says, 'It's fine,' but uses a tense tone and stops contributing. Teammates interpret the message differently and continue without checking what the member needs.",
+    "objectives": [
+      "Explain verbal and non-verbal communication.",
+      "Discuss ambiguity and feedback.",
+      "Practise clarification rather than assumption."
+    ],
+    "questions": [
+      "Which signals appear inconsistent?",
+      "What open question could clarify the situation?",
+      "How could the group respond respectfully?"
+    ],
+    "concepts": [
+      "Non-verbal communication",
+      "Active listening",
+      "Feedback",
+      "Interpersonal perception"
+    ]
+  },
+  {
+    "id": "docx-20",
+    "title": "The Exam Hall Blank",
+    "category": "Learning & Memory",
+    "level": "Intermediate",
+    "tags": [
+      "Test anxiety",
+      "Working memory",
+      "Arousal",
+      "Coping"
+    ],
+    "summary": "A well-prepared student experiences intense worry during an exam and struggles to retrieve familiar information. After pausing, breathing slowly…",
+    "scenario": "A well-prepared student experiences intense worry during an exam and struggles to retrieve familiar information. After pausing, breathing slowly and answering an easier question, recall gradually improves.",
+    "objectives": [
+      "Discuss how arousal and worry may affect performance.",
+      "Distinguish knowledge from access to knowledge under pressure.",
+      "Identify appropriate exam coping strategies."
+    ],
+    "questions": [
+      "How might worry occupy working-memory resources?",
+      "Why might beginning with an easier item help?",
+      "What preparation could support the student?"
+    ],
+    "concepts": [
+      "Test anxiety",
+      "Working memory",
+      "Arousal",
+      "Coping"
+    ]
+  },
+  {
+    "id": "docx-21",
+    "title": "The Child Who Asks Why",
+    "category": "Developmental Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Cognitive development",
+      "Categorisation",
+      "Language",
+      "Guided learning"
+    ],
+    "summary": "A child repeatedly asks why everyday events happen and enjoys sorting objects into categories. Adults provide explanations and encourage the…",
+    "scenario": "A child repeatedly asks why everyday events happen and enjoys sorting objects into categories. Adults provide explanations and encourage the child to describe how items are alike or different.",
+    "objectives": [
+      "Describe development of categorisation and reasoning.",
+      "Explain how adult interaction can support learning.",
+      "Avoid assuming all children develop at the same pace."
+    ],
+    "questions": [
+      "What cognitive skills are being practised?",
+      "How can questions support learning?",
+      "Why should developmental variation be respected?"
+    ],
+    "concepts": [
+      "Cognitive development",
+      "Categorisation",
+      "Language",
+      "Guided learning"
+    ]
+  },
+  {
+    "id": "docx-22",
+    "title": "The Unfair Group Grade",
+    "category": "Educational Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Social loafing",
+      "Equity",
+      "Group dynamics",
+      "Assessment"
+    ],
+    "summary": "Students receive one shared grade for a group assignment. Some members feel their contributions were not recognised, while others believe the…",
+    "scenario": "Students receive one shared grade for a group assignment. Some members feel their contributions were not recognised, while others believe the workload was distributed fairly.",
+    "objectives": [
+      "Explain social loafing and coordination challenges.",
+      "Discuss fairness and contribution measurement.",
+      "Suggest transparent group-work practices."
+    ],
+    "questions": [
+      "What information is needed before judging contribution?",
+      "How could roles be clarified?",
+      "What assessment method balances group and individual work?"
+    ],
+    "concepts": [
+      "Social loafing",
+      "Equity",
+      "Group dynamics",
+      "Assessment"
+    ]
+  },
+  {
+    "id": "docx-23",
+    "title": "The Shopping Shortcut",
+    "category": "Cognitive Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Availability heuristic",
+      "Familiarity",
+      "Decision-making",
+      "Consumer psychology"
+    ],
+    "summary": "A shopper chooses a familiar brand because it comes to mind quickly after seeing its advertisement repeatedly. The shopper does not compare…",
+    "scenario": "A shopper chooses a familiar brand because it comes to mind quickly after seeing its advertisement repeatedly. The shopper does not compare price, ingredients or alternatives.",
+    "objectives": [
+      "Explain availability and familiarity effects.",
+      "Distinguish ease of recall from evidence of quality.",
+      "Identify a more deliberate decision strategy."
+    ],
+    "questions": [
+      "Why does the brand come to mind quickly?",
+      "Does familiarity prove quality?",
+      "What comparison checklist could help?"
+    ],
+    "concepts": [
+      "Availability heuristic",
+      "Familiarity",
+      "Decision-making",
+      "Consumer psychology"
+    ]
+  },
+  {
+    "id": "docx-24",
+    "title": "The Helpful Mentor",
+    "category": "Positive & Educational Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Mentoring",
+      "Social support",
+      "Autonomy",
+      "Boundaries"
+    ],
+    "summary": "A senior student meets a junior weekly to discuss study routines, campus resources and adjustment. The mentor listens without taking over…",
+    "scenario": "A senior student meets a junior weekly to discuss study routines, campus resources and adjustment. The mentor listens without taking over decisions and helps the junior identify their own next steps.",
+    "objectives": [
+      "Explain mentoring and social support.",
+      "Distinguish guidance from controlling advice.",
+      "Identify boundaries in peer support."
+    ],
+    "questions": [
+      "What makes the support collaborative?",
+      "When should a mentor refer someone to a professional or university service?",
+      "How can confidentiality be respected?"
+    ],
+    "concepts": [
+      "Mentoring",
+      "Social support",
+      "Autonomy",
+      "Boundaries"
+    ]
+  },
+  {
+    "id": "docx-25",
+    "title": "The Conflict Text",
+    "category": "Interpersonal Relationships",
+    "level": "Intermediate",
+    "tags": [
+      "Attribution",
+      "Conflict",
+      "Computer-mediated communication",
+      "Repair"
+    ],
+    "summary": "Two friends exchange short messages during a disagreement. Each reads the other's brief replies as hostile. The conflict grows until they speak…",
+    "scenario": "Two friends exchange short messages during a disagreement. Each reads the other's brief replies as hostile. The conflict grows until they speak directly and discover that both had been rushing between commitments.",
+    "objectives": [
+      "Explain how communication channels affect interpretation.",
+      "Identify attribution errors and escalation.",
+      "Suggest constructive conflict-resolution steps."
+    ],
+    "questions": [
+      "What information was missing from the messages?",
+      "How did assumptions escalate the conflict?",
+      "What would a repair conversation include?"
+    ],
+    "concepts": [
+      "Attribution",
+      "Conflict",
+      "Computer-mediated communication",
+      "Repair"
+    ]
+  },
+  {
+    "id": "docx-26",
+    "title": "The Memory Palace Attempt",
+    "category": "Learning & Memory",
+    "level": "Intermediate",
+    "tags": [
+      "Mnemonic",
+      "Visual imagery",
+      "Encoding",
+      "Elaboration"
+    ],
+    "summary": "A student uses vivid mental images and familiar locations to remember a sequence of concepts. The technique helps with ordered recall, but the…",
+    "scenario": "A student uses vivid mental images and familiar locations to remember a sequence of concepts. The technique helps with ordered recall, but the student still needs to understand the concepts rather than memorise labels alone.",
+    "objectives": [
+      "Explain mnemonic strategies.",
+      "Distinguish recall support from conceptual understanding.",
+      "Evaluate when a mnemonic is useful."
+    ],
+    "questions": [
+      "How does a location-based mnemonic work?",
+      "What can it not replace?",
+      "How could understanding be tested separately?"
+    ],
+    "concepts": [
+      "Mnemonic",
+      "Visual imagery",
+      "Encoding",
+      "Elaboration"
+    ]
+  },
+  {
+    "id": "docx-27",
+    "title": "The Quiet New Student",
+    "category": "Developmental & Social Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Social adjustment",
+      "Belonging",
+      "Person perception",
+      "Acculturation"
+    ],
+    "summary": "A student who recently moved to a new city rarely speaks during the first weeks of college. Classmates interpret the quietness as dislike, but…",
+    "scenario": "A student who recently moved to a new city rarely speaks during the first weeks of college. Classmates interpret the quietness as dislike, but the student is still learning names, routines and social expectations.",
+    "objectives": [
+      "Consider contextual explanations for behaviour.",
+      "Discuss adjustment and belonging.",
+      "Avoid inferring personality from limited observations."
+    ],
+    "questions": [
+      "What alternative explanations are possible?",
+      "How could peers make inclusion easier?",
+      "What additional context would be relevant?"
+    ],
+    "concepts": [
+      "Social adjustment",
+      "Belonging",
+      "Person perception",
+      "Acculturation"
+    ]
+  },
+  {
+    "id": "docx-28",
+    "title": "The Feedback That Backfired",
+    "category": "Organisational Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Feedback",
+      "Psychological safety",
+      "Motivation",
+      "Performance"
+    ],
+    "summary": "A supervisor tells an intern, 'You are careless,' after an error. The intern becomes defensive and is unsure what to change. Later, the…",
+    "scenario": "A supervisor tells an intern, 'You are careless,' after an error. The intern becomes defensive and is unsure what to change. Later, the supervisor describes the specific error, its impact and a practical checking method.",
+    "objectives": [
+      "Distinguish person-focused criticism from behaviour-specific feedback.",
+      "Explain feedback clarity and psychological safety.",
+      "Develop a constructive feedback statement."
+    ],
+    "questions": [
+      "Why was the first comment difficult to use?",
+      "What changed in the second feedback approach?",
+      "Write a specific and respectful feedback example."
+    ],
+    "concepts": [
+      "Feedback",
+      "Psychological safety",
+      "Motivation",
+      "Performance"
+    ]
+  },
+  {
+    "id": "docx-29",
+    "title": "The Late-Night Scroll",
+    "category": "Health Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Sleep hygiene",
+      "Self-regulation",
+      "Habit",
+      "Attention"
+    ],
+    "summary": "A student intends to sleep early but continues scrolling through short videos. The next morning, the student feels tired and has difficulty…",
+    "scenario": "A student intends to sleep early but continues scrolling through short videos. The next morning, the student feels tired and has difficulty concentrating. The student experiments with a consistent wind-down routine.",
+    "objectives": [
+      "Discuss sleep habits and self-regulation.",
+      "Identify environmental cues that maintain a routine.",
+      "Suggest realistic sleep-hygiene practices without medical claims."
+    ],
+    "questions": [
+      "What keeps the scrolling routine going?",
+      "Which environmental change may help?",
+      "How could the student evaluate the routine?"
+    ],
+    "concepts": [
+      "Sleep hygiene",
+      "Self-regulation",
+      "Habit",
+      "Attention"
+    ]
+  },
+  {
+    "id": "docx-30",
+    "title": "The Team Captain",
+    "category": "Leadership & Social Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Leadership",
+      "Participation",
+      "Group climate",
+      "Motivation"
+    ],
+    "summary": "A team captain makes every decision quickly. The team initially appreciates the clarity but gradually stops offering ideas. When the captain…",
+    "scenario": "A team captain makes every decision quickly. The team initially appreciates the clarity but gradually stops offering ideas. When the captain begins asking for input and explaining decisions, participation improves.",
+    "objectives": [
+      "Compare directive and participative leadership.",
+      "Explain voice and group participation.",
+      "Consider when different leadership approaches may be appropriate."
+    ],
+    "questions": [
+      "What were the benefits and costs of the captain's style?",
+      "How did participation change?",
+      "What factors should guide leadership choices?"
+    ],
+    "concepts": [
+      "Leadership",
+      "Participation",
+      "Group climate",
+      "Motivation"
+    ]
+  },
+  {
+    "id": "docx-31",
+    "title": "The Unfinished Plan",
+    "category": "Motivation & Emotion",
+    "level": "Beginner",
+    "tags": [
+      "Motivation",
+      "Goal setting",
+      "Self-efficacy",
+      "Self-regulation"
+    ],
+    "summary": "A person sets an ambitious exercise goal but misses several sessions and concludes the plan has failed. A friend helps break the goal into…",
+    "scenario": "A person sets an ambitious exercise goal but misses several sessions and concludes the plan has failed. A friend helps break the goal into smaller actions and track consistency rather than perfection.",
+    "objectives": [
+      "Explain goal setting and self-efficacy.",
+      "Discuss all-or-nothing thinking in goal pursuit.",
+      "Create a measurable and flexible plan."
+    ],
+    "questions": [
+      "Why might the original goal be difficult to sustain?",
+      "How do smaller goals change the task?",
+      "What is a useful way to respond to a missed session?"
+    ],
+    "concepts": [
+      "Motivation",
+      "Goal setting",
+      "Self-efficacy",
+      "Self-regulation"
+    ]
+  },
+  {
+    "id": "docx-32",
+    "title": "The Different Perspectives",
+    "category": "Personality Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Personality traits",
+      "Person-situation interaction",
+      "Behavioural observation",
+      "State and trait"
+    ],
+    "summary": "Three classmates describe the same student differently: one sees them as confident, another as reserved, and another as dependable. Each has…",
+    "scenario": "Three classmates describe the same student differently: one sees them as confident, another as reserved, and another as dependable. Each has interacted with the student in a different setting.",
+    "objectives": [
+      "Explain how situations shape observed behaviour.",
+      "Distinguish traits from momentary states.",
+      "Consider limits of judging personality from brief observations."
+    ],
+    "questions": [
+      "Could all three descriptions be accurate?",
+      "What additional observations would help?",
+      "Why is one behaviour insufficient for a personality conclusion?"
+    ],
+    "concepts": [
+      "Personality traits",
+      "Person-situation interaction",
+      "Behavioural observation",
+      "State and trait"
+    ]
+  },
+  {
+    "id": "docx-33",
+    "title": "The Helpful Reminder From a Friend",
+    "category": "Interpersonal Relationships",
+    "level": "Beginner",
+    "tags": [
+      "Social support",
+      "Empathy",
+      "Active listening",
+      "Autonomy"
+    ],
+    "summary": "A student feels overwhelmed before a presentation. A friend listens, helps rehearse and asks what kind of support would be useful rather than…",
+    "scenario": "A student feels overwhelmed before a presentation. A friend listens, helps rehearse and asks what kind of support would be useful rather than immediately taking control.",
+    "objectives": [
+      "Identify emotional and practical support.",
+      "Explain responsive listening.",
+      "Discuss autonomy in supportive relationships."
+    ],
+    "questions": [
+      "Which forms of support are offered?",
+      "Why is asking what help is wanted useful?",
+      "How can support become over-involvement?"
+    ],
+    "concepts": [
+      "Social support",
+      "Empathy",
+      "Active listening",
+      "Autonomy"
+    ]
+  },
+  {
+    "id": "docx-34",
+    "title": "The Biased Survey",
+    "category": "Research Methods",
+    "level": "Intermediate",
+    "tags": [
+      "Sampling bias",
+      "Representativeness",
+      "External validity",
+      "Research design"
+    ],
+    "summary": "A student researcher surveys only friends from one class and concludes that all university students prefer online learning. The sample is small…",
+    "scenario": "A student researcher surveys only friends from one class and concludes that all university students prefer online learning. The sample is small and does not represent the wider student population.",
+    "objectives": [
+      "Identify sampling bias and limits to generalisation.",
+      "Distinguish a sample from a population.",
+      "Suggest improvements to the research design."
+    ],
+    "questions": [
+      "Why is the sample unrepresentative?",
+      "What population does the conclusion claim to describe?",
+      "How could sampling be improved?"
+    ],
+    "concepts": [
+      "Sampling bias",
+      "Representativeness",
+      "External validity",
+      "Research design"
+    ]
+  },
+  {
+    "id": "docx-35",
+    "title": "The Correlation Mistake",
+    "category": "Research Methods",
+    "level": "Beginner",
+    "tags": [
+      "Correlation",
+      "Causation",
+      "Confounding variable",
+      "Research methods"
+    ],
+    "summary": "A class survey finds that students who drink more coffee also report more stress. A presenter concludes that coffee causes stress, although the…",
+    "scenario": "A class survey finds that students who drink more coffee also report more stress. A presenter concludes that coffee causes stress, although the data are correlational and other explanations are possible.",
+    "objectives": [
+      "Distinguish correlation from causation.",
+      "Identify possible third variables and reverse direction.",
+      "Use cautious language when reporting findings."
+    ],
+    "questions": [
+      "What does the correlation establish?",
+      "What alternative explanations exist?",
+      "What design could better test causality?"
+    ],
+    "concepts": [
+      "Correlation",
+      "Causation",
+      "Confounding variable",
+      "Research methods"
+    ]
+  },
+  {
+    "id": "docx-36",
+    "title": "The Observer Effect",
+    "category": "Research Methods",
+    "level": "Intermediate",
+    "tags": [
+      "Reactivity",
+      "Observation",
+      "Ecological validity",
+      "Research ethics"
+    ],
+    "summary": "A researcher observes classroom participation while sitting at the front and taking visible notes. Some students become unusually quiet, while…",
+    "scenario": "A researcher observes classroom participation while sitting at the front and taking visible notes. Some students become unusually quiet, while others perform for the observer.",
+    "objectives": [
+      "Explain participant reactivity.",
+      "Discuss observer effects and ecological validity.",
+      "Suggest ways to reduce influence while respecting ethics."
+    ],
+    "questions": [
+      "How might observation change behaviour?",
+      "What ethical issues should be considered?",
+      "How could the method be improved?"
+    ],
+    "concepts": [
+      "Reactivity",
+      "Observation",
+      "Ecological validity",
+      "Research ethics"
+    ]
+  },
+  {
+    "id": "docx-37",
+    "title": "The Questionnaire With Leading Words",
+    "category": "Research Methods",
+    "level": "Beginner",
+    "tags": [
+      "Questionnaire design",
+      "Response bias",
+      "Measurement",
+      "Validity"
+    ],
+    "summary": "A questionnaire asks, 'How helpful was the excellent new teaching method?' Students may feel pushed toward a positive answer because the…",
+    "scenario": "A questionnaire asks, 'How helpful was the excellent new teaching method?' Students may feel pushed toward a positive answer because the question already describes the method favourably.",
+    "objectives": [
+      "Identify leading and loaded wording.",
+      "Explain how question wording affects responses.",
+      "Rewrite the item neutrally."
+    ],
+    "questions": [
+      "Which words make the question leading?",
+      "What neutral wording could replace it?",
+      "What pilot test might reveal other problems?"
+    ],
+    "concepts": [
+      "Questionnaire design",
+      "Response bias",
+      "Measurement",
+      "Validity"
+    ]
+  },
+  {
+    "id": "docx-38",
+    "title": "The Helpful Routine at Home",
+    "category": "Developmental Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Routine",
+      "Conditioning",
+      "Self-regulation",
+      "Development"
+    ],
+    "summary": "A family uses a predictable bedtime routine with a story, quiet activity and consistent lights-out time. A child begins anticipating the…",
+    "scenario": "A family uses a predictable bedtime routine with a story, quiet activity and consistent lights-out time. A child begins anticipating the sequence and transitions more easily.",
+    "objectives": [
+      "Explain how routines can support predictability.",
+      "Discuss learning through repetition and cues.",
+      "Recognise that routines may need individual adjustment."
+    ],
+    "questions": [
+      "Which cues signal the next activity?",
+      "How might predictability help transitions?",
+      "How could a routine be adapted to the child?"
+    ],
+    "concepts": [
+      "Routine",
+      "Conditioning",
+      "Self-regulation",
+      "Development"
+    ]
+  },
+  {
+    "id": "docx-39",
+    "title": "The Uncertain Career Choice",
+    "category": "Career Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Career development",
+      "Values",
+      "Decision-making",
+      "Self-concept"
+    ],
+    "summary": "A student feels pressure to choose a career quickly. They compare family expectations, personal interests, skills and practical opportunities,…",
+    "scenario": "A student feels pressure to choose a career quickly. They compare family expectations, personal interests, skills and practical opportunities, but become stuck trying to find a perfect option.",
+    "objectives": [
+      "Explore decision-making under uncertainty.",
+      "Distinguish values, interests and perceived expectations.",
+      "Develop a staged career exploration plan."
+    ],
+    "questions": [
+      "Which factors are influencing the decision?",
+      "What does the search for a perfect choice risk?",
+      "What low-risk exploration could happen next?"
+    ],
+    "concepts": [
+      "Career development",
+      "Values",
+      "Decision-making",
+      "Self-concept"
+    ]
+  },
+  {
+    "id": "docx-40",
+    "title": "The Misread Expression",
+    "category": "Social Cognition",
+    "level": "Beginner",
+    "tags": [
+      "Social cognition",
+      "Attribution",
+      "Emotion perception",
+      "Context"
+    ],
+    "summary": "A student sees a classmate with a neutral expression and assumes the classmate is angry. The classmate later explains that they were…",
+    "scenario": "A student sees a classmate with a neutral expression and assumes the classmate is angry. The classmate later explains that they were concentrating on a difficult task.",
+    "objectives": [
+      "Explain ambiguity in interpreting facial expressions.",
+      "Discuss attribution and context.",
+      "Practise checking interpretations."
+    ],
+    "questions": [
+      "What assumption was made?",
+      "What contextual information was missing?",
+      "How could the student check their interpretation respectfully?"
+    ],
+    "concepts": [
+      "Social cognition",
+      "Attribution",
+      "Emotion perception",
+      "Context"
+    ]
+  },
+  {
+    "id": "docx-41",
+    "title": "The Reward That Reduced Interest",
+    "category": "Motivation Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Intrinsic motivation",
+      "Extrinsic motivation",
+      "Self-determination",
+      "Reinforcement"
+    ],
+    "summary": "A child enjoys drawing freely. An adult begins offering a prize for every drawing, and the child starts asking about the prize before choosing…",
+    "scenario": "A child enjoys drawing freely. An adult begins offering a prize for every drawing, and the child starts asking about the prize before choosing what to draw. The adult wonders whether the reward has changed the activity.",
+    "objectives": [
+      "Discuss intrinsic and extrinsic motivation.",
+      "Explain that reward effects depend on context and design.",
+      "Consider ways to support autonomy and interest."
+    ],
+    "questions": [
+      "How might the reward have changed the child's focus?",
+      "Are all rewards harmful? Explain the nuance.",
+      "What feedback could support interest?"
+    ],
+    "concepts": [
+      "Intrinsic motivation",
+      "Extrinsic motivation",
+      "Self-determination",
+      "Reinforcement"
+    ]
+  },
+  {
+    "id": "docx-42",
+    "title": "The Shared Responsibility Plan",
+    "category": "Community Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Community psychology",
+      "Empowerment",
+      "Participation",
+      "Collective efficacy"
+    ],
+    "summary": "Residents notice that a shared public space is poorly maintained. A small group maps the concerns, consults neighbours and works with local…",
+    "scenario": "Residents notice that a shared public space is poorly maintained. A small group maps the concerns, consults neighbours and works with local organisers to plan a clean-up and maintenance schedule.",
+    "objectives": [
+      "Explain community participation and empowerment.",
+      "Identify individual and structural influences on wellbeing.",
+      "Consider inclusive planning."
+    ],
+    "questions": [
+      "Who should be involved in planning?",
+      "How can less-heard residents be included?",
+      "What would count as a sustainable outcome?"
+    ],
+    "concepts": [
+      "Community psychology",
+      "Empowerment",
+      "Participation",
+      "Collective efficacy"
+    ]
+  },
+  {
+    "id": "docx-43",
+    "title": "The Rumination Loop",
+    "category": "Emotion & Health Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Rumination",
+      "Emotion regulation",
+      "Coping",
+      "Attention"
+    ],
+    "summary": "After a minor disagreement, a student repeatedly replays the conversation and imagines negative outcomes. The student finds it difficult to…",
+    "scenario": "After a minor disagreement, a student repeatedly replays the conversation and imagines negative outcomes. The student finds it difficult to focus on current tasks. Writing down what is known and choosing one constructive next step helps shift attention.",
+    "objectives": [
+      "Describe rumination as repetitive negative thinking.",
+      "Distinguish reflection from unproductive repetition.",
+      "Identify non-clinical coping options and support pathways."
+    ],
+    "questions": [
+      "What makes the thinking repetitive rather than problem-solving?",
+      "How could the student separate facts from predictions?",
+      "When might additional support be appropriate?"
+    ],
+    "concepts": [
+      "Rumination",
+      "Emotion regulation",
+      "Coping",
+      "Attention"
+    ]
+  },
+  {
+    "id": "docx-44",
+    "title": "The Unclear Boundary",
+    "category": "Interpersonal Relationships",
+    "level": "Intermediate",
+    "tags": [
+      "Boundaries",
+      "Assertiveness",
+      "Conflict resolution",
+      "Reciprocity"
+    ],
+    "summary": "A friend regularly asks another student to complete their share of group work at short notice. The student wants to help but feels resentful and…",
+    "scenario": "A friend regularly asks another student to complete their share of group work at short notice. The student wants to help but feels resentful and exhausted. They practise stating what they can and cannot do.",
+    "objectives": [
+      "Explain interpersonal boundaries.",
+      "Discuss assertive communication.",
+      "Distinguish support from taking responsibility for another person."
+    ],
+    "questions": [
+      "What boundary is being crossed?",
+      "How could the student communicate limits respectfully?",
+      "How might the friends negotiate a fair arrangement?"
+    ],
+    "concepts": [
+      "Boundaries",
+      "Assertiveness",
+      "Conflict resolution",
+      "Reciprocity"
+    ]
+  },
+  {
+    "id": "docx-45",
+    "title": "The First Week at University",
+    "category": "Developmental & Educational Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Transition",
+      "Adjustment",
+      "Belonging",
+      "Social support"
+    ],
+    "summary": "A new university student struggles to navigate the campus, make friends and understand academic expectations. Orientation sessions, peer support…",
+    "scenario": "A new university student struggles to navigate the campus, make friends and understand academic expectations. Orientation sessions, peer support and a weekly schedule gradually make the environment more manageable.",
+    "objectives": [
+      "Describe transition and adjustment.",
+      "Explain the role of belonging and practical support.",
+      "Identify protective factors during transitions."
+    ],
+    "questions": [
+      "Which demands are new for the student?",
+      "How could peer support help?",
+      "What campus resources might be useful?"
+    ],
+    "concepts": [
+      "Transition",
+      "Adjustment",
+      "Belonging",
+      "Social support"
+    ]
+  },
+  {
+    "id": "docx-46",
+    "title": "The Stereotype Shortcut",
+    "category": "Social Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Stereotype",
+      "Prejudice",
+      "Social categorisation",
+      "Inclusion"
+    ],
+    "summary": "During a group task, a student assumes another member will be good at technology because of their age and gender. The assumption proves…",
+    "scenario": "During a group task, a student assumes another member will be good at technology because of their age and gender. The assumption proves inaccurate and makes the member feel overlooked.",
+    "objectives": [
+      "Identify stereotyping and its consequences.",
+      "Distinguish individual evidence from group-based assumptions.",
+      "Suggest inclusive task allocation."
+    ],
+    "questions": [
+      "What stereotype influenced the decision?",
+      "How could the group assess skills fairly?",
+      "What could the group do to repair the interaction?"
+    ],
+    "concepts": [
+      "Stereotype",
+      "Prejudice",
+      "Social categorisation",
+      "Inclusion"
+    ]
+  },
+  {
+    "id": "docx-47",
+    "title": "The Helpful Study Group",
+    "category": "Learning & Social Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Peer learning",
+      "Elaboration",
+      "Cooperative learning",
+      "Group norms"
+    ],
+    "summary": "A study group meets weekly. Members explain concepts in their own words, quiz one another and compare different solution methods. They also…",
+    "scenario": "A study group meets weekly. Members explain concepts in their own words, quiz one another and compare different solution methods. They also notice that one person tends to dominate the discussion.",
+    "objectives": [
+      "Explain peer learning and elaboration.",
+      "Discuss participation balance.",
+      "Identify ways to make collaborative study effective."
+    ],
+    "questions": [
+      "Why can explaining ideas help learning?",
+      "How could quieter members participate?",
+      "What norms would improve the group?"
+    ],
+    "concepts": [
+      "Peer learning",
+      "Elaboration",
+      "Cooperative learning",
+      "Group norms"
+    ]
+  },
+  {
+    "id": "docx-48",
+    "title": "The Decision Under Pressure",
+    "category": "Cognitive Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Heuristics",
+      "Bounded rationality",
+      "Decision-making",
+      "Cognitive bias"
+    ],
+    "summary": "A student must choose between two internship offers by the end of the day. Under time pressure, they focus on the most recent message and…",
+    "scenario": "A student must choose between two internship offers by the end of the day. Under time pressure, they focus on the most recent message and overlook differences in workload and learning opportunities.",
+    "objectives": [
+      "Explain bounded rationality and decision shortcuts.",
+      "Identify relevant versus salient information.",
+      "Use a structured comparison method."
+    ],
+    "questions": [
+      "Which information is salient but may not be most important?",
+      "What criteria should be compared?",
+      "How could a decision matrix help?"
+    ],
+    "concepts": [
+      "Heuristics",
+      "Bounded rationality",
+      "Decision-making",
+      "Cognitive bias"
+    ]
+  },
+  {
+    "id": "docx-49",
+    "title": "The Unnoticed Progress",
+    "category": "Positive Psychology",
+    "level": "Beginner",
+    "tags": [
+      "Self-efficacy",
+      "Strengths",
+      "Progress monitoring",
+      "Feedback"
+    ],
+    "summary": "A learner focuses only on mistakes and overlooks gradual improvement. A tutor helps the learner compare early and recent work, identify…",
+    "scenario": "A learner focuses only on mistakes and overlooks gradual improvement. A tutor helps the learner compare early and recent work, identify effective strategies and set a realistic next goal.",
+    "objectives": [
+      "Explain self-evaluation and progress monitoring.",
+      "Discuss strengths-based feedback without ignoring difficulties.",
+      "Identify specific indicators of improvement."
+    ],
+    "questions": [
+      "Why might the learner overlook progress?",
+      "Which evidence would show change?",
+      "How can the next goal remain challenging but achievable?"
+    ],
+    "concepts": [
+      "Self-efficacy",
+      "Strengths",
+      "Progress monitoring",
+      "Feedback"
+    ]
+  },
+  {
+    "id": "docx-50",
+    "title": "The Misleading Headline",
+    "category": "Media Psychology",
+    "level": "Intermediate",
+    "tags": [
+      "Framing",
+      "Media literacy",
+      "Source evaluation",
+      "Confirmation bias"
+    ],
+    "summary": "A student reads a dramatic headline and shares it without opening the article. Later, the full report reveals that the headline left out…",
+    "scenario": "A student reads a dramatic headline and shares it without opening the article. Later, the full report reveals that the headline left out important qualifications and context.",
+    "objectives": [
+      "Explain framing and headline effects.",
+      "Discuss source evaluation and media literacy.",
+      "Develop a verification routine."
+    ],
+    "questions": [
+      "What did the headline emphasise or omit?",
+      "Which source details should be checked?",
+      "What should happen before sharing a claim?"
+    ],
+    "concepts": [
+      "Framing",
+      "Media literacy",
+      "Source evaluation",
+      "Confirmation bias"
+    ]
+  }
+];
   const root = document.getElementById('case-library');
   if (!root) return;
   const search = document.getElementById('case-search');
@@ -61,22 +1510,28 @@
   const list = document.getElementById('case-list');
   const count = document.getElementById('case-count');
   const detail = document.getElementById('case-detail');
+  if (!search || !filter || !list || !count || !detail) return;
   const categories = [...new Set(cases.map(c => c.category))];
   categories.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; filter.append(o); });
   let selected = cases[0].id;
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
   function showCase(item) {
     selected = item.id;
-    detail.innerHTML = `<div class="case-detail-top"><span class="micro-label">FICTIONAL TEACHING SCENARIO · ${item.level.toUpperCase()}</span><span class="case-category-pill">${item.category}</span></div><h2>${item.title}</h2><p class="case-summary">${item.summary}</p><h3>Case narrative</h3><p>${item.scenario}</p><h3>Learning objectives</h3><ul>${item.objectives.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Guided analysis</h3><ol>${item.questions.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Related concepts</h3><div class="case-tags">${item.concepts.map(x=>`<span>${x}</span>`).join('')}</div><div class="case-reflection"><strong>Reflect:</strong> Which details are facts in the scenario, and which conclusions would require more evidence?</div>`;
+    detail.innerHTML = `<div class="case-detail-top"><span class="micro-label">FICTIONAL TEACHING SCENARIO · ${esc(item.level.toUpperCase())}</span><span class="case-category-pill">${esc(item.category)}</span></div><h2>${esc(item.title)}</h2><p class="case-summary">${esc(item.summary)}</p><h3>Case narrative</h3><p>${esc(item.scenario)}</p><h3>Learning objectives</h3><ul>${item.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Guided analysis</h3><ol>${item.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h3>Related concepts</h3><div class="case-tags">${item.concepts.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="case-reflection"><strong>Reflect:</strong> Which details are facts in the scenario, and which conclusions would require more evidence?</div>`;
     list.querySelectorAll('[data-case]').forEach(b=>b.classList.toggle('active',b.dataset.case===selected));
   }
   function render() {
     const q = search.value.trim().toLowerCase(), cat = filter.value;
     const matches = cases.filter(c => (cat==='all'||c.category===cat) && (!q || [c.title,c.summary,c.scenario,c.category,...c.tags,...c.concepts].join(' ').toLowerCase().includes(q)));
     count.textContent = `${matches.length} OF ${cases.length} CASES`;
-    list.innerHTML = matches.length ? matches.map(c=>`<button class="case-card ${c.id===selected?'active':''}" type="button" data-case="${c.id}"><span class="case-card-meta">${c.category} · ${c.level}</span><strong>${c.title}</strong><span>${c.summary}</span><small>OPEN CASE ↗</small></button>`).join('') : '<p class="case-empty">No cases match your search. Try another term or category.</p>';
-    list.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{const item=cases.find(c=>c.id===b.dataset.case);showCase(item);if(matchMedia('(max-width:800px)').matches)detail.scrollIntoView({behavior:'smooth',block:'start'});}));
+    list.innerHTML = matches.length ? matches.map(c=>`<button class="case-card ${c.id===selected?'active':''}" type="button" data-case="${esc(c.id)}"><span class="case-card-meta">${esc(c.category)} · ${esc(c.level)}</span><strong>${esc(c.title)}</strong><span>${esc(c.summary)}</span><small>OPEN CASE ↗</small></button>`).join('') : '<p class="case-empty">No cases match your search. Try another term or category.</p>';
+    list.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>{const item=cases.find(c=>c.id===b.dataset.case);if(item) showCase(item);if(matchMedia('(max-width:800px)').matches)detail.scrollIntoView({behavior:'smooth',block:'start'});}));
     if (matches.length && !matches.some(c=>c.id===selected)) showCase(matches[0]);
     if (!matches.length) detail.innerHTML='<div class="micro-label">NO CASE SELECTED</div><h2>Try another search.</h2><p>Clear the search or choose another category to browse the case library.</p>';
   }
-  search.addEventListener('input',render); filter.addEventListener('change',render); render();
+  search.addEventListener('input',render);
+  filter.addEventListener('change',render);
+  render();
 })();
