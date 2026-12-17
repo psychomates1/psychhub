@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap');
+/* PSYCHHUB — cinematic animatic layer. Loads after styles.css; delete this file and cinematic.js to revert. */
+:root{--script:'Courier Prime','Courier New',monospace}
+body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.noise{opacity:.075;animation:grain .8s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* Intro: clapperboard + leader countdown */
+.slate{width:min(300px,72vw);border:2px solid var(--paper);background:#0c0c0c;transform:rotate(-3deg);font:12px/1 var(--script);letter-spacing:.06em}
+.slate-top{height:34px;background:repeating-linear-gradient(115deg,var(--paper) 0 18px,#090909 18px 36px);transform-origin:left bottom;animation:clap 2.4s steps(10) both}
+.slate-body p{margin:0;padding:11px 12px;border-top:1px solid rgba(238,233,223,.35);display:flex;justify-content:space-between;gap:14px}
+.slate-body b{color:var(--red2);font-weight:700}
+@keyframes clap{0%,70%{transform:rotate(-22deg)}100%{transform:rotate(0)}}
+.countdown{font:700 72px/1 var(--serif);margin-top:26px;color:var(--paper);min-width:1ch;text-align:center}
+.intro-caption{font-family:var(--script);font-size:11px}
+
+/* Hero: letterbox, animatic push-in, subtitles */
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:5.5vh;background:#000;z-index:6}
+.hero::before{top:0}.hero::after{bottom:0}
+.hero-bottom{z-index:7}
+.hero-image img{animation:pushin 28s steps(56) infinite alternate}
+@keyframes pushin{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,1%)}}
+.subtitles{position:absolute;left:50%;bottom:calc(5.5vh + 18px);transform:translateX(-50%);z-index:7;max-width:min(620px,60vw);text-align:center;font:600 15px/1.4 var(--sans);color:#fff;background:rgba(0,0,0,.7);padding:5px 14px;transition:opacity .15s steps(2)}
+.subtitles.out{opacity:0}
+.live-status b{animation:rec 1s steps(2) infinite}
+@keyframes rec{50%{opacity:.15}}
+.live-status #tc{font-family:var(--script);letter-spacing:.08em}
+
+/* Sluglines and storyboard frames */
+.section-number,.page-topline,.micro-label{font-family:var(--script)}
+.section-number{color:var(--paper);font-size:12px;font-weight:700}
+.section-number span{color:var(--muted);font-weight:400}
+.portal-card{transition-timing-function:steps(4)}
+.portal-card::before,.portal-card::after{content:"";position:absolute;width:22px;height:22px;z-index:3;pointer-events:none;border:2px solid var(--red2)}
+.portal-card::before{top:9px;left:9px;border-right:0;border-bottom:0}
+.portal-card::after{bottom:9px;right:9px;border-left:0;border-top:0}
+.portal-card:hover{border-color:var(--red2);transform:translateY(-4px)}
+.portal-index{font-family:var(--script);font-weight:700}
+.portal-bottom p::before{content:"Director's note: ";color:var(--red2);font:700 11px var(--script)}
+.ticker-track{font-family:var(--script);font-weight:700}
+
+/* Scene cut between pages */
+.cut{position:fixed;inset:0;z-index:90;background:#000;display:grid;place-items:center;visibility:hidden;pointer-events:none}
+.cut.on{visibility:visible}
+.cut span{font:700 clamp(15px,3.4vw,26px) var(--script);letter-spacing:.14em;color:var(--paper);padding:0 20px;text-align:center}
+.cut span::after{content:"_";animation:rec .5s steps(2) infinite}
+
+/* End credits */
+.credits p{font:700 clamp(22px,3vw,34px)/1.1 var(--serif);margin:0 0 18px}
+.credits dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font:13px/1.4 var(--script);color:var(--muted)}
+.credits dt{text-align:right}.credits dd{margin:0;color:var(--paper)}
+@media (max-width:760px){.subtitles{display:none}.hero::before,.hero::after{height:4vh}.countdown{font-size:56px}}
+@media (prefers-reduced-motion:reduce){.noise,.hero-image img,.slate-top,.live-status b,.cut span::after{animation:none}.cut{display:none}}
+
+/* ===== PASS 2: full re-theme — teal/orange colour grade, movie-poster type ===== */
+:root{--black:#050b0b;--ink:#0a1414;--panel:#0e1b1b;--paper:#f3ead8;--muted:#9fb0aa;--dim:#6a7f7a;--line:rgba(243,234,216,.2);--red:#e8590c;--red2:#ff8a3d;--gold:#ffc46b;--serif:'Anton',Impact,'Arial Narrow',sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:48;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;background:linear-gradient(180deg,#0aa3a3 0%,transparent 45%,#ff6a00 100%)}
+.topbar{background:rgba(5,11,11,.92)}
+.intro-screen{background:#050b0b}
+.portal-card{background:var(--panel)}
+.hero{background:radial-gradient(ellipse at 76% 48%,rgba(232,89,12,.2),transparent 42%),linear-gradient(90deg,#050b0b 0%,rgba(5,11,11,.94) 42%,rgba(5,11,11,.35) 100%)}
+.hero-image img{filter:grayscale(1) contrast(1.25) brightness(.8) sepia(.4) hue-rotate(125deg);opacity:.7}
+.cursor-glow{background:radial-gradient(circle,rgba(255,138,61,.12),transparent 68%)}
+
+/* Poster-scale headlines */
+h1,h2{text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+h1{font-size:clamp(54px,9.5vw,150px)}
+h2{font-size:clamp(40px,6.4vw,96px)}
+h1 em,h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--red2)}
+h3{font-family:var(--serif);letter-spacing:.02em;font-weight:400}
+.hero-sub{font-size:16px;max-width:46ch}
+
+/* Letterbox thicker, with a sarcastic stamp */
+.hero::before,.hero::after{height:8vh}
+.subtitles{bottom:calc(8vh + 16px)}
+.stamp{position:absolute;right:9vw;top:24vh;z-index:5;transform:rotate(-9deg);border:4px solid var(--red2);color:var(--red2);padding:8px 18px;font:400 clamp(22px,3.4vw,48px)/1 var(--serif);letter-spacing:.06em;text-transform:uppercase;opacity:.92;text-align:center;mix-blend-mode:screen}
+.stamp small{display:block;font:700 11px var(--script);letter-spacing:.14em;margin-top:6px}
+
+/* Ticker becomes a hazard-orange title bar */
+.ticker{background:var(--red);border-block:6px solid #000}
+.ticker-track{color:#000;font:400 22px var(--serif);letter-spacing:.12em}
+.ticker-track i{color:#000}
+
+/* Film-frame cards */
+.portal-card{border:2px solid var(--paper);border-radius:0}
+.portal-card h3{font-size:30px;text-transform:uppercase}
+.portal-card:hover{background:#12302f}
+@media (max-width:760px){.stamp{right:16px;top:11vh}.hero::before,.hero::after{height:5vh}h1{font-size:clamp(48px,15vw,80px)}}
+
+/* ===== PASS 3: refined readable typography ===== */
+:root{--serif:'Oswald','Arial Narrow',sans-serif}
+body{font-family:'DM Sans',Arial,sans-serif;font-weight:400}
+h1,h2{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:500;letter-spacing:.015em;line-height:1.02}
+h1 em,h2 em{-webkit-text-stroke:1px var(--red2);font-weight:400}
+h3{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:500;letter-spacing:.015em}
+.stamp{border-width:2px;font-weight:400;opacity:.86}
+.stamp small{font-weight:500}
+.ticker-track{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.08em}
+.portal-card h3{font-weight:500;letter-spacing:.02em}
+.portal-bottom p::before{font-weight:500}
+.slate-body b,.portal-index,.live-status b{font-weight:500}
+/* Orange is an accent, not a paragraph colour. */
+.hero-sub,.portal-card p,.credits dd,.intro-caption{font-weight:400;line-height:1.65}
+.subtitles{font-weight:500;letter-spacing:.01em}
+@media(max-width:760px){h1{font-weight:500;line-height:1.04}h2{font-weight:500}}
