@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/styles.css"><link rel="stylesheet" href="./css/cinematic.css">
 <style>
+#book-library[hidden]{display:none!important}
 :root{--bg:#071313;--panel:#0e2020;--panel2:#132a29;--paper:#f3eddf;--muted:#a9b8b1;--orange:#e98743;--orange-soft:#f4ad73;--teal:#70bdb5;--line:rgba(243,237,223,.14);--display:'Oswald',sans-serif;--body:'DM Sans',sans-serif;--mono:'DM Mono',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--body);font-weight:400;line-height:1.6}body:before,body:after{pointer-events:none}.noise,.cursor-glow{display:none!important}
 a{color:inherit}.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px clamp(18px,4vw,58px);background:rgba(7,19,19,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 23px var(--display);letter-spacing:.04em}.brand-mark{width:38px;height:38px;object-fit:contain}.wordmark small{display:block;font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}.wordmark .red{color:var(--orange);font-weight:500}.main-nav{display:flex;gap:clamp(12px,2vw,28px);align-items:center}.main-nav a,.erp{font:11px var(--mono);letter-spacing:.07em;text-decoration:none;color:var(--muted);text-transform:uppercase}.main-nav a:hover,.main-nav a.active,.erp:hover{color:var(--orange-soft)}.main-nav i{font-style:normal;color:var(--orange);font-size:9px;margin-left:4px}.top-actions{display:flex;align-items:center;gap:16px}.live-status{font:10px var(--mono);color:var(--muted);white-space:nowrap}.live-status b{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:6px}.menu-btn{display:none;background:none;border:1px solid var(--line);padding:8px;color:var(--paper)}.mobile-menu{display:none;background:#091817;padding:14px 22px;border-bottom:1px solid var(--line)}.mobile-menu a{display:block;padding:10px 0;text-decoration:none;font:12px var(--mono);color:var(--muted)}
@@ -117,7 +118,7 @@ a{color:inherit}.topbar{position:sticky;top:0;z-index:50;display:flex;align-item
 </style>
 <script src="./supabase-config.js"></script><script type="module" src="./js/live-resources.js"></script><script type="module" src="./js/community.js"></script>
 </section>
-<div id="book-library" class="reading-shelf"><div class="shelf-head"><div><span class="micro-label">THE PSYCHHUB LIBRARY</span><h2>Books worth <em>opening.</em></h2><p class="page-intro">Explore academic psychology texts alongside psychological fiction, mystery and thriller novels. Availability and access terms vary by title; links take you to legitimate reading, library or publisher pages.</p></div><input id="book-search" class="searchbox" type="search" placeholder="Search titles, authors or topics…" aria-label="Search books"></div>
+<div id="book-library" class="reading-shelf" hidden><div class="shelf-head"><div><span class="micro-label">THE PSYCHHUB LIBRARY</span><h2>Books worth <em>opening.</em></h2><p class="page-intro">Explore academic psychology texts alongside psychological fiction, mystery and thriller novels. Availability and access terms vary by title; links take you to legitimate reading, library or publisher pages.</p></div><input id="book-search" class="searchbox" type="search" placeholder="Search titles, authors or topics…" aria-label="Search books"></div>
 <div class="book-toolbar" role="group" aria-label="Filter books"><button class="book-filter active" data-filter="all" type="button">ALL BOOKS <span>21</span></button><button class="book-filter" data-filter="academic" type="button">ACADEMIC <span>10</span></button><button class="book-filter" data-filter="fiction" type="button">PSYCHOLOGICAL FICTION <span>11</span></button></div>
 <div class="book-grid" id="book-grid">
 <article class="book-card" data-category="academic" data-book="psychology 2e rose spielman jenkins lovett introduction general textbook"><div class="book-cover"><img src="https://covers.openlibrary.org/b/isbn/9781975076450-L.jpg" alt="Psychology 2e book cover" loading="lazy"><span>ACADEMIC</span></div><div class="book-info"><span class="book-tag">INTRODUCTORY TEXTBOOK</span><h3>Psychology 2e</h3><p>Broad introduction to research, biology, cognition, development, personality, disorders and social psychology.</p><small>Rose M. Spielman, William J. Jenkins & Marilyn D. Lovett · OpenStax · CC BY 4.0</small><a href="https://openstax.org/books/psychology-2e/pages/1-introduction" target="_blank" rel="noopener">READ FREE ONLINE ↗</a></div></article>
@@ -195,4 +196,48 @@ const bookSearch=document.getElementById('book-search'),bookCards=[...document.q
 const gameStage=document.getElementById('game-stage');if(gameStage){let mode='memory',sequence=[],step=0,round=0,correctCount=0,attentionTarget=0;const symbols=['●','▲','■','◆'];const title=document.getElementById('game-title'),instructions=document.getElementById('game-instructions'),display=document.getElementById('game-display'),controls=document.getElementById('game-controls'),feedback=document.getElementById('game-feedback');function setMode(next){mode=next;document.querySelectorAll('.game-tab').forEach(b=>b.classList.toggle('active',b.dataset.game===mode));feedback.textContent='';display.className='game-display';if(mode==='memory'){title.textContent='Remember the sequence';instructions.textContent='Watch the symbols, then repeat them in the same order.';display.textContent='● ▲ ■';controls.innerHTML='<button type="button" id="game-start" class="game-action">START GAME</button>';bindStart();}else if(mode==='attention'){title.textContent='Count the target symbol';instructions.textContent='Count only the triangles. Ignore the circles and squares.';display.textContent='Ready when you are.';controls.innerHTML='<button type="button" id="game-start" class="game-action">START ROUND</button>';bindStart();}else{title.textContent='Word-colour challenge';instructions.textContent='Choose the INK COLOUR, not the word meaning. A classic interference demonstration.';display.textContent='Ready when you are.';controls.innerHTML='<button type="button" id="game-start" class="game-action">START CHALLENGE</button>';bindStart();}}function bindStart(){document.getElementById('game-start')?.addEventListener('click',start);}function start(){feedback.textContent='';if(mode==='memory'){sequence=Array.from({length:4},()=>Math.floor(Math.random()*symbols.length));display.textContent=sequence.map(i=>symbols[i]).join(' ');controls.innerHTML='<span class="micro-label">MEMORISE THE ORDER…</span>';setTimeout(()=>{display.textContent='? ? ? ?';controls.innerHTML=symbols.map((s,i)=>`<button class="game-choice" data-symbol="${i}" type="button">${s}</button>`).join('');step=0;controls.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{let v=+b.dataset.symbol;if(v!==sequence[step]){feedback.textContent='Not quite. Try another sequence.';controls.innerHTML='<button type="button" id="game-start" class="game-action">TRY AGAIN</button>';bindStart();return;}step++;if(step===sequence.length){feedback.textContent='Sequence recalled correctly. Increase the length next round by challenging yourself.';display.textContent='✓ ✓ ✓ ✓';controls.innerHTML='<button type="button" id="game-start" class="game-action">PLAY AGAIN</button>';bindStart();}}));},1100);}else if(mode==='attention'){let arr=Array.from({length:18},()=>Math.random()<.38?'▲':Math.random()<.5?'●':'■');attentionTarget=arr.filter(x=>x==='▲').length;display.textContent=arr.join(' ');controls.innerHTML=[0,3,5,7,9].map(n=>`<button type="button" class="game-choice" data-count="${n}">${n}</button>`).join('');controls.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{feedback.textContent=+b.dataset.count===attentionTarget?'Correct. You counted '+attentionTarget+' triangles.':'There were '+attentionTarget+' triangles. Try another round.';}));}else{let words=['BLUE','GREEN','ORANGE','RED'],inks=['#65b7ad','#e98743','#e66d62','#8ba6df'];let w=Math.floor(Math.random()*4),ink=Math.floor(Math.random()*4);display.innerHTML=`<span class="game-colour-word" style="color:${inks[ink]}">${words[w]}</span>`;controls.innerHTML=words.map((word,i)=>`<button type="button" class="game-choice" data-ink="${i}">${word}</button>`).join('');controls.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{feedback.textContent=+b.dataset.ink===ink?'Correct — you named the ink colour.':'That was the word, not the ink colour. Try again.';}));}}document.querySelectorAll('.game-tab').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.game)));setMode('memory');}
 })();
 </script>
+
+<script id="psychhub-navigation-repair">
+(() => {
+  const views = [...document.querySelectorAll('[data-view]')];
+  const library = document.getElementById('book-library');
+  const navLinks = [...document.querySelectorAll('[data-nav]')];
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuButton = document.getElementById('menu-btn');
+  const aliases = { home: 'home', academics: 'academics', curriculum: 'curriculum', practice: 'practice', mindlab: 'mindlab', community: 'community', careers: 'careers', about: 'about', 'book-library': 'academics' };
+
+  function route() {
+    const raw = decodeURIComponent(location.hash.replace(/^#\/?/, '').split('/')[0] || 'home');
+    const target = document.getElementById(raw);
+    const page = (target && target.closest('[data-view]')?.dataset.view) || aliases[raw] || 'home';
+    views.forEach(view => { view.hidden = view.dataset.view !== page; });
+    if (library) library.hidden = page !== 'academics';
+    navLinks.forEach(link => link.classList.toggle('active', link.dataset.nav === page));
+    if (mobileMenu) mobileMenu.hidden = true;
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    requestAnimationFrame(() => {
+      const currentTarget = document.getElementById(raw);
+      if (currentTarget && raw !== 'home' && raw !== 'academics' && raw !== 'practice' && raw !== 'mindlab' && raw !== 'community' && raw !== 'careers' && raw !== 'about' && raw !== 'curriculum') {
+        currentTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else { window.scrollTo({ top: 0, behavior: 'auto' }); }
+    });
+    document.body.classList.toggle('inner-page', page !== 'home');
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.target === '_blank') return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const key = decodeURIComponent(hash.slice(1).replace(/^\//, '').split('/')[0]);
+    if (!aliases[key] && !document.getElementById(key)) return;
+    event.preventDefault();
+    if (location.hash === hash) route();
+    else location.hash = hash;
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
 </body></html>
