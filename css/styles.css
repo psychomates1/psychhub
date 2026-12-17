@@ -187,3 +187,11 @@ body{background:#070708;letter-spacing:.005em}
  .book-info a{min-height:42px;display:flex;align-items:center}
  .book-search{font-size:16px}
 }
+
+/* Phase 2 — Reading Room controls */
+.reader-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#0c1c1a;border-bottom:1px solid var(--line);color:var(--paper);font:10px var(--mono)}
+.reader-toolbar[hidden]{display:none!important}.reader-toolbar label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.reader-toolbar input{width:58px;min-height:38px;padding:5px 7px;background:#102321;color:var(--paper);border:1px solid var(--line);font:12px var(--mono);border-radius:3px}
+.reader-toolbar-spacer{flex:1}.reader-toolbar #reader-zoom-label{min-width:42px;text-align:center;color:var(--teal)}
+.reader-toolbar button{min-height:38px}.reader-toolbar button:focus-visible,.reader-toolbar input:focus-visible{outline:2px solid var(--orange-soft);outline-offset:2px}
+@media(max-width:700px){.reader-toolbar{gap:6px;padding:8px;justify-content:center}.reader-toolbar-spacer{display:none}.reader-toolbar .reader-action{min-height:42px;font-size:9px;padding:0 9px}.reader-toolbar input{min-height:42px;width:54px}.reader-frame-wrap iframe{width:100%;height:100%}}
