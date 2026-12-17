@@ -1,0 +1,13 @@
+PHASE 4 — ACADEMIC RESOURCES
+
+Added in this package:
+- Academic Resource Centre panel within the Academic Archive.
+- Semester selector for Semesters I–VIII.
+- Course selector populated from the existing curriculum-data.js source map.
+- Course detail panel linking to the exact source page in the supplied syllabus PDF.
+- Dedicated notes, previous-year papers, and sample/prediction paper category cards.
+- Explicit empty-state messaging: no files are shown as available until verified resources are actually uploaded and published.
+- Responsive layout for mobile.
+
+Important:
+This is the frontend organization layer. It does not yet connect notes/papers to Supabase or create admin upload workflows. Existing Supabase setup and files are preserved. Do not treat empty resource categories as populated content.
