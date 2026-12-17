@@ -21,3 +21,13 @@ The supplied syllabus PDF is included unchanged. Course links open source pages 
 
 ## Checks performed
 HTML parser check, JavaScript syntax check and ZIP integrity check. Manual browser/device testing has not been performed in this environment.
+
+
+## Updated reading room and Mind Lab
+- Added a searchable catalogue linking to legally free/open psychology learning resources (OpenStax, NOBA, Open Textbook Library, OER Commons).
+- Added three local browser games: memory sequence, attention counting, and word-colour interference. These are educational demonstrations, not validated psychological tests.
+- Games run locally; no scores or personal data are transmitted.
+- Student uploads, accounts, shared decks, and admin moderation still require a backend.
+
+## Expanded book library
+The reading room now separates academic psychology resources from psychological fiction and thriller novels. It includes searchable/filterable book cards with cover-image lookups, short descriptions, authors, and links to open-access texts, public-domain editions, library directories, or book-finding pages. Commercial fiction links are discovery links, not free full-text claims. Cover images are loaded from Open Library's Covers service; if a cover is unavailable, a branded fallback appears. The catalogue is a curated starter collection, not a complete library, and availability/rights remain with the linked providers.
