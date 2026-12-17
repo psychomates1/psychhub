@@ -42,3 +42,9 @@ KNOWN LIMITATIONS / NOT CLAIMED AS TESTED
 - Student profile editing, event management, moderator-specific permissions, edit-in-place for existing resources, and a full audit log are not included in this phase.
 - Admin approval copies the file and inserts the resource row as separate requests, not a database transaction. If the final status update fails after publication, the admin desk reports that partial state; check the resources table before retrying approval.
 - Public signed links expire after five minutes. They are generated only after a published row is returned by the catalogue query.
+
+
+PHASE 6 ADDITIONAL POLICIES
+- profiles: SELECT own row when id=auth.uid(); INSERT own row when id=auth.uid(); UPDATE own row when id=auth.uid() (WITH CHECK id=auth.uid()).
+- resource_submissions: SELECT own rows when submitted_by=auth.uid(); preserve existing admin/moderator review access.
+- Do not grant public SELECT on profiles. Do not allow users to update user_roles.

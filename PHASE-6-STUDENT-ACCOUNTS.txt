@@ -1,0 +1,17 @@
+PHASE 6 — STUDENT ACCOUNTS & PROFILE DASHBOARD
+
+ADDED
+- Signed-in student dashboard shown only while authenticated.
+- Display-name profile editor using the existing profiles table.
+- Private submission history for the signed-in user, including status and reviewer note.
+- Refresh controls and responsive layout.
+
+REQUIRED SUPABASE POLICIES (KEEP RLS ENABLED)
+- profiles: authenticated users may SELECT and INSERT/UPDATE only the row where id = auth.uid(). No user may change another user's profile.
+- resource_submissions: authenticated users may SELECT only rows where submitted_by = auth.uid(); admins/moderators retain their moderation access.
+- The client writes only id, display_name and updated_at to profiles.
+
+IMPORTANT
+- The existing Phase 5 email/password authentication remains unchanged.
+- No student directory or public profile is created. Display names are private profile data in this phase.
+- This package has static syntax checks only; live Supabase RLS behavior must be tested in the deployed project. If profile save/history fails, inspect the exact RLS error and existing policies; do not disable RLS.
