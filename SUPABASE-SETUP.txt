@@ -1,0 +1,14 @@
+PSYCHHUB SUPABASE CONNECTION — SETUP
+
+1. Open supabase-config.js.
+2. Replace PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE with the sb_publishable_ key from your Supabase project.
+   Keep the existing project URL. Do NOT use a secret key or service_role key.
+3. Upload the complete contents of this folder to the GitHub Pages repository root, replacing matching files and adding admin.html and supabase-config.js.
+4. Open https://YOUR-GITHUB-PAGES-SITE/admin.html and sign in with the admin account created in Supabase.
+
+IMPORTANT
+- The admin page verifies the signed-in user's user_roles row before showing the dashboard.
+- Resource publishing uploads to the private study-resources bucket and inserts into public.resources.
+- Pending student submissions can be reviewed from the admin desk.
+- This is the first integration milestone, not the entire backend. Student submission UI, public resource catalogue rendering, event management, profile management, and complete end-to-end browser testing are still pending.
+- Existing Storage and table RLS policies must permit these operations. If an operation returns an RLS error, do not disable RLS or make a private bucket public; share the exact error for a targeted policy fix.
