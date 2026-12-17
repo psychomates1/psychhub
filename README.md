@@ -34,3 +34,7 @@ The reading room now separates academic psychology resources from psychological 
 
 
 Phase 7 adds local-first flashcards, a multi-question quiz, a study planner and an APA-style reference formatter. Progress remains in browser local storage and is not account-synced. See PHASE-7-LEARNING-TOOLS.txt.
+
+
+## Psychology Dictionary
+A searchable A–Z dictionary with 143 terms from the supplied student-edition DOCX is available at `#dictionary`.

@@ -1,0 +1,18 @@
+PSYCHHUB — Psychology Dictionary Integration
+
+Added a dedicated Psychology Dictionary page using all 143 entries from the supplied PSYCHHUB_A-Z_Psychology_Dictionary.docx. Definitions are retained from that document.
+
+Features:
+- A–Z letter navigation, including disabled letters with no entries.
+- Instant search across terms, definitions and category labels.
+- Broad subject-category filter.
+- Selectable definition cards and a detail panel.
+- Related-term suggestions from the same browsing category.
+- Responsive desktop and mobile layout.
+- Desktop and mobile navigation links.
+
+The category labels and related-term groupings are navigation aids, not formal diagnostic or theoretical classifications. The source DOCX does not include worked examples, so none have been invented.
+
+Deployment: back up the current repository; extract the ZIP; upload the contents of psychhub-refined to the repository root; commit; then test #dictionary on desktop and mobile.
+
+Validation: check ZIP integrity and JavaScript syntax. Live GitHub Pages and Supabase behaviour have not been tested in this package.
