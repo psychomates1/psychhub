@@ -1,0 +1,65 @@
+PSYCHHUB — PHASE 9: SECURITY, PERFORMANCE & LAUNCH READINESS
+
+PHASE 9 CHANGES IN THIS PACKAGE
+- Reduced data exposure: public community feed and admin moderation query no longer request author_id because the UI does not need it.
+- Admin Desk includes noindex,nofollow metadata. This is a crawler hint, NOT access control; the admin page remains protected by Supabase Auth and RLS.
+- Existing user-generated post/event text is HTML-escaped before rendering. Keep this rule for every future user-generated field.
+- Existing external-window links use noopener/noreferrer protections where applicable.
+- This guide provides a production launch gate and a repeatable test checklist.
+
+CRITICAL SECURITY FACTS
+1. The sb_publishable_ key in supabase-config.js is designed for browser use. It is not a secret. Never place a service_role key, secret key, database password or private storage credential in any frontend file.
+2. A hidden admin panel or a client-side role check is not security. Every privileged database and Storage action MUST be denied by Supabase RLS/Storage policies unless the authenticated user is an authorized admin.
+3. Keep RLS enabled on every table containing user, moderation or private resource data.
+4. Keep study-resources and student-uploads private. Only public-assets should be public, and only for non-sensitive covers/assets.
+5. Never publish a student submission by changing only its status. The file must first be copied into study-resources, then a published resources row can reference that copied path.
+6. A signed URL is a temporary bearer link. Do not post it publicly or store it as a permanent resource URL.
+7. The admin page's noindex metadata does not hide it from people who know its URL. Authorization must be enforced by Supabase.
+
+BEFORE INVITING STUDENTS — REQUIRED SUPABASE REVIEW
+Review the actual policies in the Supabase Dashboard; do not paste duplicate policies blindly.
+
+TABLES
+- resources: anonymous users can read published rows only; admins can manage all rows. Students must not insert, update, publish or delete resources directly.
+- resource_submissions: signed-in students can insert only rows where submitted_by = auth.uid(); students can read only their own rows; admins can review/update all rows.
+- profiles: each student can read/update only their own profile row. No public profile listing.
+- user_roles: users can read their own role row; only a trusted admin-controlled process can grant/change roles. Never allow self-promotion.
+- community_posts: public SELECT only for published posts; signed-in INSERT only with author_id = auth.uid() and status = pending; only admins can moderate status.
+- events: public SELECT only for published events; only admins can create/update/delete events.
+
+STORAGE
+- study-resources: private. Admin-only upload/update/delete. Reads for public visitors should be granted only through a policy that checks the referenced resources row is published; test the exact object-name/path match used by the project.
+- student-uploads: private. Students may upload/read only within their own user-id folder; admins may read for moderation. Students must not read other students' objects.
+- public-assets: public read for non-sensitive images only; admin-only writes.
+
+Do not assume these policies exist or are correct because the interface loads. Verify with the test matrix below. If your existing policy helper functions differ, adapt the policy logic rather than copying function names from examples.
+
+RELEASE TEST MATRIX
+1. Signed out: open home, syllabus, learning tools, resource catalogue and community. Public pages should load without exposing private rows or private files.
+2. Student A: create account, sign in, edit own profile, submit one resource and one community post. Both submissions should be pending.
+3. Student A: attempt to read Student B's profile/submission/file and attempt to update a post status or resource row. Every attempt must be denied.
+4. Admin: sign in; verify role; view pending submissions; approve one test file; confirm the copied file exists in study-resources and the published row references the copied path.
+5. Public visitor: confirm the approved resource appears and opens using a short-lived signed URL; confirm pending/rejected resources remain absent.
+6. Admin: reject another test submission and confirm it remains unpublished.
+7. Community: approve one harmless post and reject another; only the approved post should appear publicly.
+8. Events: publish one future test event; verify it appears publicly. Remove the test event afterwards.
+9. Sign out and reload /admin.html. The dashboard must not remain accessible. Try direct Supabase requests as a student; RLS must still deny privileged actions.
+10. Test on a current desktop browser and a real phone. Check navigation, forms, reader, upload, signed-file open, keyboard focus and narrow-screen overflow.
+
+BACKUP & RECOVERY
+- Before deployment, download a copy of the current GitHub repository and export a Supabase database backup.
+- Keep a copy of the currently deployed ZIP and note the last known-good commit hash.
+- Deploy this ZIP as a normal GitHub Pages update. To roll back, restore the prior known-good files/commit.
+- Do not commit .env files, service_role keys, passwords, private exports or student-submitted files into GitHub.
+
+PERFORMANCE & PRIVACY
+- Keep images compressed and use appropriately sized formats; do not upload huge originals for small thumbnails.
+- Keep list queries paginated/limited; the current community feed and admin queues have explicit limits.
+- Avoid collecting student phone numbers, government IDs, addresses or other unnecessary personal data.
+- Provide a way for students to request correction/deletion of their own profile/submission data before broad launch; handle deletion consistently with retention and audit needs.
+
+KNOWN LIMITATIONS / HONEST RELEASE STATUS
+- Static code review and syntax/archive checks do not prove Supabase security. The live database policies, Storage policies, Auth settings, email confirmation, redirect URLs and actual user roles must be tested in the user's project.
+- No automated vulnerability scan, penetration test, load test or real-device QA has been performed.
+- GitHub Pages cannot set arbitrary HTTP security headers such as a server-level Content-Security-Policy or Strict-Transport-Security. Do not claim these headers are enabled by this static package.
+- The public site is not production-approved until every release test above passes against the live Supabase project.
