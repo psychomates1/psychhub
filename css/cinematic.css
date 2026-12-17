@@ -187,3 +187,6 @@ img{max-width:100%}
  .hero-cta{align-items:flex-start}.round-link{font-size:8px;padding:11px 12px}.book-grid{gap:9px}.book-cover{height:148px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Phase 2 reader controls */
+.reader-progress{padding:8px 16px;font:11px var(--mono,monospace);color:var(--muted,#a9b8b1);border-bottom:1px solid var(--line,rgba(243,237,223,.14))}.reader-actions{display:flex;flex-wrap:wrap;gap:6px}.reader-frame-wrap iframe{width:100%;height:100%;min-height:60vh;border:0;background:#fff}.reader-panel{transition:background .2s,color .2s}.reader-action{touch-action:manipulation}@media(max-width:700px){.reader-header{align-items:flex-start;gap:10px;flex-direction:column}.reader-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.reader-actions button{min-width:0;padding:10px 6px;font-size:10px}.reader-frame-wrap iframe{min-height:68vh}.reader-progress{font-size:10px}}

@@ -1,0 +1,17 @@
+PSYCHHUB PHASE 2 - READING EXPERIENCE
+
+Included in this patch:
+- In-site reader controls for PDF documents: previous/next page using the PDF fragment, zoom controls, and fullscreen.
+- Device-local bookmark and last-page state for a PDF URL.
+- Responsive toolbar and reading progress display.
+- Light/sepia/dark panel themes (the embedded PDF's own page colors remain controlled by the browser PDF viewer).
+- Existing external publisher fallback remains.
+
+Important limitations:
+- Browser PDF viewers differ. Page/zoom fragment support depends on the browser and PDF viewer.
+- Page count and exact reading progress cannot be reliably read from a cross-origin iframe.
+- EPUB.js rendering, EPUB table-of-contents navigation, server-synced progress, Supabase public catalogue integration, and live-device testing are not included in this patch.
+- External publishers may block embedding; use Open Source when that happens.
+- Only upload/host books you have permission to distribute.
+
+Deploy the contents of psychhub-refined to the GitHub Pages repository root. Keep a backup first.
