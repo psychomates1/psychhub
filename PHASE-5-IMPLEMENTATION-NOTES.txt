@@ -1,0 +1,9 @@
+PHASE 5 IMPLEMENTATION NOTES
+
+Files changed:
+- index.html: live catalogue filters, student authentication and submission form, responsive styles, Supabase module include.
+- js/live-resources.js: published-resource query, category/semester/search filtering, signed file URLs, student sign-in/sign-up and private submissions.
+- admin.html: approval now downloads the private student upload and uploads a separate copy into study-resources before creating a published resource record.
+- SUPABASE-SETUP.txt: deployment, RLS, storage, and manual test checklist.
+
+No backend secret has been added. Existing schema names and columns are used.

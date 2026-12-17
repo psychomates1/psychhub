@@ -1,14 +1,44 @@
-PSYCHHUB SUPABASE CONNECTION — SETUP
+PSYCHHUB — PHASE 5 / SUPABASE RESOURCE WORKFLOW
 
-1. Open supabase-config.js.
-2. Replace PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE with the sb_publishable_ key from your Supabase project.
-   Keep the existing project URL. Do NOT use a secret key or service_role key.
-3. Upload the complete contents of this folder to the GitHub Pages repository root, replacing matching files and adding admin.html and supabase-config.js.
-4. Open https://YOUR-GITHUB-PAGES-SITE/admin.html and sign in with the admin account created in Supabase.
+WHAT THIS PHASE ADDS
+- Public catalogue reads only resources whose status is 'published'.
+- Category, semester and text filters for published resources.
+- Signed URLs for files in the private study-resources bucket.
+- Student sign-in / account creation and a resource-submission form.
+- Student files upload to the private student-uploads bucket and create pending resource_submissions rows.
+- Admin approval copies the file from student-uploads to study-resources BEFORE inserting the published resources row. The original submission file is retained for moderation history.
+- Existing admin resource and book tools are retained.
 
-IMPORTANT
-- The admin page verifies the signed-in user's user_roles row before showing the dashboard.
-- Resource publishing uploads to the private study-resources bucket and inserts into public.resources.
-- Pending student submissions can be reviewed from the admin desk.
-- This is the first integration milestone, not the entire backend. Student submission UI, public resource catalogue rendering, event management, profile management, and complete end-to-end browser testing are still pending.
-- Existing Storage and table RLS policies must permit these operations. If an operation returns an RLS error, do not disable RLS or make a private bucket public; share the exact error for a targeted policy fix.
+PROJECT CONFIGURATION
+- supabase-config.js currently points to the existing project URL and contains the public sb_publishable_ key supplied for this project. A publishable key is intended for browser use; never add a secret or service_role key.
+- Keep the three buckets: public-assets (public covers only), study-resources (private), student-uploads (private).
+- Ensure Supabase Auth email/password is enabled. If email confirmation is enabled, a new student must confirm their email before signing in.
+- Add the deployed GitHub Pages URL to Supabase Auth > URL Configuration > Site URL / Redirect URLs as appropriate.
+
+REQUIRED TABLES / COLUMNS
+resources: id, title, description, category, author, semester, subject, cover_image_path, file_path, external_url, status, uploaded_by, approved_by, created_at, updated_at.
+resource_submissions: id, title, description, category, semester, subject, file_path, submitted_by, status, reviewer_note, reviewed_by, created_at, reviewed_at.
+user_roles: user_id, role (admin / moderator / student).
+
+IMPORTANT RLS CHECKLIST — DO NOT DISABLE RLS
+1. resources: anon can SELECT rows only when status='published'. Authenticated students can SELECT published rows. Admins can SELECT all rows and INSERT/UPDATE/DELETE resources.
+2. resource_submissions: authenticated users can INSERT only when submitted_by=auth.uid(); users can SELECT their own submissions; admins can SELECT and UPDATE submissions.
+3. student-uploads storage: authenticated users can INSERT only into a folder whose first path segment is their auth.uid(); users can read their own submissions; admins can read submissions for review. No public access.
+4. study-resources storage: admins can INSERT/UPDATE/DELETE. SELECT must be allowed for admins and for objects whose name matches a resources.file_path row with status='published'. This lets the public site create a short-lived signed URL only for published files while the bucket remains private.
+5. public-assets: public SELECT for cover images; only admins can upload/delete.
+6. user_roles: a user can read their own role row; admins can read role rows as needed. Never allow users to update their own role.
+
+The exact policy SQL depends on the policies already installed in your project. Do not paste duplicate policies blindly. If any operation fails, send the exact Supabase error and the relevant existing policy list for a targeted correction.
+
+TEST IN THIS ORDER
+A. Admin: sign in at /admin.html; publish one harmless test PDF with semester/category metadata; confirm it appears in the public catalogue.
+B. Public visitor (signed out): open the resource catalogue; filter by semester/category; open the published file. Confirm the bucket itself is still private.
+C. Student: create an account, confirm email if required, sign in, submit a small test PDF. Confirm it does NOT appear publicly.
+D. Admin: open the pending submission, approve it, then confirm it appears publicly and opens from study-resources. Confirm its student-uploads original remains private.
+E. Student: sign out; confirm the private submission cannot be opened by another student.
+
+KNOWN LIMITATIONS / NOT CLAIMED AS TESTED
+- This ZIP has passed static code checks only. It has not been run against your live Supabase policies or tested in a real browser session.
+- Student profile editing, event management, moderator-specific permissions, edit-in-place for existing resources, and a full audit log are not included in this phase.
+- Admin approval copies the file and inserts the resource row as separate requests, not a database transaction. If the final status update fails after publication, the admin desk reports that partial state; check the resources table before retrying approval.
+- Public signed links expire after five minutes. They are generated only after a published row is returned by the catalogue query.
