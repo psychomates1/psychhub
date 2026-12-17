@@ -1,0 +1,51 @@
+PSYCHHUB — PHASE 8: COMMUNITY & NOTICEBOARD
+
+WHAT IS INCLUDED
+- Public feed of approved community_posts only.
+- Signed-in students can submit questions, discussions and study tips.
+- New posts are inserted with status='pending'; they are not public until an admin approves them.
+- Admin Desk now has a pending-post moderation queue with approve/reject actions.
+- Admin Desk can publish events using the existing events table.
+- Public noticeboard displays published events only.
+- Public cards do not display author IDs or student email addresses.
+- No photo gallery, comments, replies, likes, direct messaging or study-group membership is implemented; those need additional data models and safety controls.
+
+DATABASE EXPECTATIONS
+This phase uses the existing tables and columns:
+community_posts(id, author_id, title, body, post_type, status, created_at, updated_at)
+events(id, title, description, location, starts_at, ends_at, image_path, status, created_by, created_at)
+user_roles(user_id, role)
+
+RLS / PERMISSIONS — KEEP RLS ENABLED
+Configure policies in Supabase Dashboard > Database > Tables (and Storage only if you later add images). Do not disable RLS.
+
+community_posts:
+1. SELECT: anon and authenticated may read rows only when status='published'.
+2. INSERT: authenticated may insert only when author_id=auth.uid() AND status='pending'.
+3. UPDATE: admin only; allow moderation status changes. If using a helper such as public.has_role('admin'), verify it exists and returns the expected result before using it.
+4. DELETE: admin only (optional; this interface does not currently delete posts).
+5. Do not permit students to update their own status or change a published post to bypass moderation. If student editing is added later, use a separate policy with a strict column/ownership design.
+
+ events:
+1. SELECT: anon and authenticated may read only status='published'.
+2. INSERT/UPDATE/DELETE: admin only. Event publishing uses the signed-in admin's id in created_by.
+
+user_roles:
+- Preserve the existing self-read/admin-read rules. Never allow users to set or change their own role.
+
+IMPORTANT: The exact SQL depends on policies already installed. Review existing policies first to avoid duplicate or conflicting policies. The frontend does not bypass RLS. If an operation fails, use the exact Supabase error to diagnose the missing policy.
+
+TEST CHECKLIST
+1. Signed out: community feed and published events should load; posting form should be hidden.
+2. Student: sign in, submit a short test question. Confirm the post is pending and not visible publicly.
+3. Admin: open /admin.html, review the post, approve it; refresh the public Community page and confirm it appears.
+4. Admin: reject a second test post; confirm it remains absent from the public feed.
+5. Admin: publish a test event with a future date; confirm it appears on the public noticeboard.
+6. Signed-in student: attempt direct UPDATE of another post or status in Supabase client; RLS must deny it.
+
+SAFETY / LIMITATIONS
+- Posts are plain text only; no images or attachments.
+- There are no replies, likes, reporting queue, block/mute tools or user-to-user messaging.
+- Admin approval is a manual moderation gate, not automated content review. Review personal information, harassment, copyright, misinformation and sensitive case details before approval.
+- Do not use this community for emergencies, therapy, diagnosis or sharing identifiable client/patient material.
+- This package has passed static archive and JavaScript syntax checks only. Live Supabase RLS and browser behaviour have not been tested in the user's project.
