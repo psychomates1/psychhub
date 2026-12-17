@@ -1,0 +1,113 @@
+/* PSYCHHUB in-site reader. External publishers may prohibit iframe embedding. */
+(() => {
+  'use strict';
+  const shelf = document.getElementById('book-library');
+  if (!shelf) return;
+
+  const modal = document.createElement('section');
+  modal.className = 'reader-modal';
+  modal.id = 'psychhub-reader';
+  modal.hidden = true;
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'reader-title');
+  modal.innerHTML = `
+    <div class="reader-panel" role="document">
+      <header class="reader-header">
+        <div class="reader-heading">
+          <span class="micro-label">PSYCHHUB / READING ROOM</span>
+          <h2 id="reader-title">Reader</h2>
+          <p id="reader-source-note" aria-live="polite">Preparing reading view…</p>
+        </div>
+        <div class="reader-actions">
+          <button type="button" class="reader-action" id="reader-open-source">OPEN SOURCE ↗</button>
+          <button type="button" class="reader-action" id="reader-fullscreen">FULL SCREEN</button>
+          <button type="button" class="reader-close" id="reader-close" aria-label="Close reader">×</button>
+        </div>
+      </header>
+      <div class="reader-notice" id="reader-notice" role="status">If the publisher blocks embedding, use Open Source. PSYCHHUB does not copy or host copyrighted books.</div>
+      <div class="reader-frame-wrap"><iframe id="reader-frame" title="Book or document reading view" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
+    </div>`;
+  document.body.append(modal);
+
+  const panel = modal.querySelector('.reader-panel');
+  const frame = modal.querySelector('#reader-frame');
+  const title = modal.querySelector('#reader-title');
+  const note = modal.querySelector('#reader-source-note');
+  const notice = modal.querySelector('#reader-notice');
+  const sourceButton = modal.querySelector('#reader-open-source');
+  const closeButton = modal.querySelector('#reader-close');
+  let previousFocus = null;
+  let sourceUrl = '';
+
+  function isPdf(url) {
+    return /\.pdf(?:$|[?#])/i.test(url);
+  }
+
+  function openReader(url, heading) {
+    let parsed;
+    try { parsed = new URL(url, location.href); } catch { return; }
+    if (!['http:', 'https:'].includes(parsed.protocol)) return;
+
+    sourceUrl = parsed.href;
+    previousFocus = document.activeElement;
+    title.textContent = heading || 'Reading room';
+    note.textContent = isPdf(sourceUrl) ? 'PDF document · in-site viewer' : 'Publisher or library page · embedded view';
+    notice.textContent = isPdf(sourceUrl)
+      ? 'Use the document viewer controls to zoom or navigate pages. If your browser cannot display this PDF, open the source.'
+      : 'This title is provided by its publisher or library. Some websites block embedded viewing; if the pane is blank, use Open Source.';
+    sourceButton.textContent = 'OPEN SOURCE ↗';
+    frame.title = `${heading || 'Document'} reading view`;
+    frame.src = sourceUrl;
+    modal.hidden = false;
+    document.body.classList.add('reader-open');
+    closeButton.focus();
+  }
+
+  function closeReader() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    frame.src = 'about:blank';
+    document.body.classList.remove('reader-open');
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+
+  // Delegation also covers syllabus links created dynamically when a semester is selected.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const isBookLink = link.closest('#book-library .book-card');
+    const isPdfLink = /\.pdf(?:$|[?#])/i.test(href) && (link.classList.contains('source-pdf-link') || link.closest('.archive-row') || link.closest('[data-view]'));
+    if (!isBookLink && !isPdfLink) return;
+    event.preventDefault();
+    const card = link.closest('.book-card');
+    const heading = card?.querySelector('h3')?.textContent.trim() || link.textContent.trim() || 'Document';
+    openReader(link.href, heading);
+  });
+
+  closeButton.addEventListener('click', closeReader);
+  modal.addEventListener('click', event => { if (event.target === modal) closeReader(); });
+  sourceButton.addEventListener('click', () => {
+    if (sourceUrl) window.open(sourceUrl, '_blank', 'noopener,noreferrer');
+  });
+  modal.querySelector('#reader-fullscreen').addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) await panel.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch {
+      notice.textContent = 'Fullscreen is not available in this browser. You can still use the reader at its current size.';
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeReader(); return; }
+    if (event.key !== 'Tab') return;
+    const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href], iframe')].filter(el => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+})();
