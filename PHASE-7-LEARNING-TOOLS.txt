@@ -1,0 +1,20 @@
+PSYCHHUB — PHASE 7: LEARNING TOOLS
+
+Included
+- Eight psychology flashcards with reveal, previous/next navigation and self-rating.
+- Eight-question multiple-choice knowledge check with explanations, score and best-score tracking.
+- Study planner with target dates, completion checkboxes, delete and clear-completed actions.
+- Basic APA-style book reference formatter with copy action.
+- Local progress summary for quiz completions, best score, tasks completed and cards reviewed.
+
+Data and privacy
+All Phase 7 progress is stored in this browser using localStorage under psychhub.learning.v1. It is not sent to Supabase and does not sync between devices or browsers. Clearing browser data can erase it. No student account or database migration is required.
+
+Academic limitation
+The included questions and cards are introductory examples, not official MATS University questions, predictions, or validated assessments. Verify academic references and course-specific content against the supplied syllabus and instructor materials.
+
+Deployment
+Back up the current repository. Extract this ZIP and upload the contents of psychhub-refined to the GitHub Pages repository root, replacing matching files. Keep the existing Supabase configuration file and do not publish service-role keys.
+
+Validation
+Archive integrity and inline JavaScript syntax checks are required before deployment. This package has not been tested in a live browser or against a live Supabase project.

@@ -31,3 +31,6 @@ HTML parser check, JavaScript syntax check and ZIP integrity check. Manual brows
 
 ## Expanded book library
 The reading room now separates academic psychology resources from psychological fiction and thriller novels. It includes searchable/filterable book cards with cover-image lookups, short descriptions, authors, and links to open-access texts, public-domain editions, library directories, or book-finding pages. Commercial fiction links are discovery links, not free full-text claims. Cover images are loaded from Open Library's Covers service; if a cover is unavailable, a branded fallback appears. The catalogue is a curated starter collection, not a complete library, and availability/rights remain with the linked providers.
+
+
+Phase 7 adds local-first flashcards, a multi-question quiz, a study planner and an APA-style reference formatter. Progress remains in browser local storage and is not account-synced. See PHASE-7-LEARNING-TOOLS.txt.
