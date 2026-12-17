@@ -1,0 +1,10 @@
+PSYCHHUB — ADVANCED CASE LIBRARY UPDATE
+
+Included: 25 documented historical/published case studies and 25 fictional composite teaching cases.
+Expanded detail: narrative, formulation, assessment priorities, critical limitations, ethics, objectives, advanced questions, concepts and references.
+New control: evidence-type filter (documented / fictional / all).
+Preserved: existing case section, navigation, website pages, search, topic filtering, Supabase files, reader, dictionary and other website features.
+
+Deployment: upload the contents of this folder to the repository root, replacing matching files. At minimum, replace index.html, css/styles.css and js/case-studies.js. Keep all other project files.
+After commit, hard refresh the website (Ctrl+F5) and open #case-studies.
+Local syntax and ZIP integrity checks are performed; live GitHub Pages and Supabase behaviour are not verified by this package.

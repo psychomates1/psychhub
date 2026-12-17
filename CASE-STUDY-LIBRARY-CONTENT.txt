@@ -1,12 +1,8 @@
-PSYCHHUB CASE STUDY LIBRARY — CONTENT EXPANSION
+PSYCHHUB ADVANCED CASE STUDY LIBRARY
 
-The existing Case Studies section has been populated with 50 fictional educational scenarios.
-No duplicate section or navigation item has been added.
+50 substantial case files: 25 documented historical / published cases and 25 fictional composite teaching cases.
+Each entry includes narrative, formulation, assessment priorities, limitations, ethical considerations, learning objectives, advanced discussion questions, concepts and references.
 
-Coverage: learning and memory; cognition; clinical and health psychology; developmental psychology; social psychology; personality and motivation; biological psychology; research methods and ethics; educational psychology; relationships and communication; work and organisational psychology; emotion and motivation.
+Evidence note: historical case records may be incomplete and interpretations may be contested. Some entries discuss research traditions or methodological case syntheses and explicitly state when initials are not uniquely attributable. Do not cite those summaries as primary individual case reports.
 
-Each entry includes a title, category, difficulty, tags, summary, fictional narrative, learning objectives, guided analysis questions and related concepts.
-
-Educational safeguard: scenarios are fictional teaching materials, not patient records, diagnostic tools, or substitutes for supervised clinical training. The content does not instruct students to diagnose real people. Seek qualified professional support for real clinical concerns.
-
-Deployment: upload the contents of psychhub-refined to the repository root, replacing matching files. Existing website structure and navigation are retained.
+Educational use only. Not diagnostic tools or substitutes for supervised clinical practice.
