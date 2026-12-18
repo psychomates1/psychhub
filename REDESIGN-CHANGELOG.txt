@@ -1,0 +1,44 @@
+PSYCHHUB UNIFIED RESPONSIVE REDESIGN
+
+This package applies one consistent visual system across the existing PSYCHHUB single-page application and admin desk.
+
+VISUAL SYSTEM
+- Warm off-white canvas, dark readable typography, muted purple primary action.
+- Pastel lavender, peach, mint, blue, yellow and pink used as controlled accents.
+- Consistent card borders, rounded corners, subtle hard shadows and spacing.
+- Brain Buddy mascot retained as the primary character.
+
+PAGES RESTYLED
+- Home
+- Academic archive and resource centre
+- Psychology dictionary
+- Case study library
+- Eight-semester curriculum
+- Practice tools (flashcards, quiz, planner and APA reference)
+- Mind Lab
+- Student community and events
+- Careers
+- About and guidelines
+- Reading room / book library components
+- Admin desk (admin.html)
+
+RESPONSIVE BEHAVIOUR
+- Desktop: compact five-item navigation, multi-column resource and content layouts.
+- Tablet: reduced columns and flexible content panels.
+- Mobile: compact header, stacked page sections, two-column resource cards and fixed five-item bottom navigation.
+- Reduced-motion preference is respected.
+
+PRESERVATION
+- Existing JavaScript modules, Supabase configuration, SQL, routes, resource content and assets were retained.
+- No database schema, credentials, authentication flow or storage policy was intentionally changed.
+- Navigation was simplified to Home, Learn, Practice, Explore and Community; secondary destinations remain accessible from their resource cards and footer.
+
+VALIDATION PERFORMED
+- Parsed HTML and checked local asset references.
+- Confirmed no duplicate HTML IDs.
+- Checked JavaScript syntax for the main application modules.
+- Parsed the new CSS stylesheets with no syntax errors.
+
+NOT VERIFIED
+- Live Supabase authentication, uploads, moderation and database operations require testing against the user's deployed Supabase project.
+- Full cross-browser/device QA and production deployment have not been performed.
